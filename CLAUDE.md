@@ -48,7 +48,9 @@ each with **one verified psychology fact**. Read `README.md`, `CHARACTER-GUIDE.m
   SJinn from our own rig renders. Use them via `src/kinetic/Clips.tsx` (`ClipFigure`, `ClipBadge`) instead of static
   Mika heads/badges. **Rotate:** check `used_in` in `library/clips.json`, no clip within ~3 Shorts, a fresh hook clip
   per Short, record each use. S01 and S02 now use them (owner is replacing the scheduled uploads with these renders).
-- **Open (owner):** review S01/S02 with clips; choose the next topics (Dec 1).
+- **New clips are made in-house first (owner, Nov 28):** 1) extend the code rig (default), 2) open-source
+  image-to-video (Wan 2.2) on a GPU, 3) paid credits last. Plan and first step in `library/CLIPS.md`.
+- **Open (owner):** review S01/S02 with clips; choose the next topics (Dec 1). Tell us what computer they have (for route 2).
 - **Format (owner-approved, Nov 26): POV + kinetic type with Mika as the face.** Big animated words (Inter Display,
   `src/kinetic/Design.tsx`) carry the story; graphics show the numbers; Mika appears only as close-ups and reaction
   badges (head only). One female narrator (Kokoro `af_heart`), music bed from `tools/music/bed.py`. The puppet-play

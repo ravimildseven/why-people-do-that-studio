@@ -29,3 +29,18 @@ Never add on-screen text from the clip itself (there is none) — all text is co
 - Record every use in `library/clips.json` → `used_in`. Unused so far: M01, M10, M12, all of Dev and Aaji.
 - New topic-specific actions: generate more clips the same way (start frame from `ClipFrames`), ~1,100–1,650 SJinn
   credits each.
+
+## Future clips: in-house first (owner decision, Nov 28, 2026)
+Order to try for any new acting clip:
+
+1. **Code rig (default, free, unlimited, always on-model).** Extend `src/kit/Person.tsx` instead of buying clips.
+   Planned additions: head tilt and turn, shoulder shrug, torso lean, squash-and-stretch (breathing, yawns),
+   hands that reach the face or head (yawn cover, head scratch, cheeks), finger point / raise, and overlapping
+   action (hair, arms and bun settle a beat after the body). Animate with eased keyframes from the frame number.
+   Target actions first: yawn-stretch, shrug, head-scratch, wave, laugh, sigh, side-eye. First step: rebuild
+   M01 yawn-stretch in code and compare it side by side with the AI clip.
+2. **Open-source image-to-video on our own compute** for movement the rig can't do (walking, sitting down,
+   handling objects): e.g. Wan 2.2 (Apache-2.0) with our `ClipFrames` render as the first frame, run on the
+   owner's GPU machine or a rented GPU (~$1–2 per hour, cents per clip). Needs a GPU; the cloud session has none
+   and cannot reach Hugging Face. Open question for the owner: what computer they have.
+3. **Paid AI credits (SJinn etc.) last**, only for special moments, ~1,100–1,650 credits per clip.
