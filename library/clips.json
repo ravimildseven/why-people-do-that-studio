@@ -3,26 +3,160 @@
   "prompt_prefix": "Flat 2D vector cartoon animation, exactly the same character design, colours and thick dark outlines as the first frame, simple flat shading.",
   "prompt_suffix": "Static camera, full body stays in frame, plain dark navy background stays unchanged, no text, no new objects, no extra characters, smooth cartoon motion.",
   "clips": [
-    {"id": "M01-yawn", "task": "fb485deb-58e7-49c0-b38c-f67887f2b09e", "action": "big yawn, hand to mouth, two-arm stretch, slump"},
-    {"id": "M01-yawn-kling", "task": "bb384e81-665b-453f-b0f2-0262565a7636", "model": "kling4-frames 1080p", "action": "same as M01 (model comparison)"},
-    {"id": "M02-scroll-doze", "task": "6837b4fd-1837-433b-b0d3-a1331918dcda", "action": "scrolls phone, eyelids droop, head nods, jerks awake"},
-    {"id": "M03-realise", "task": "ab65e253-70ec-49b9-a89a-dac054487b85", "action": "realises something, eyes wide, hands to cheeks"},
-    {"id": "M04-forgot", "task": "1d47c5d0-e86f-433b-88bb-1cfa52644687", "action": "tries to remember, scratches head, awkward shrug"},
-    {"id": "M05-wave", "task": "60baea29-4b44-4813-a937-8cd1d707b6b1", "action": "waves hello, happy bounce"},
-    {"id": "M06-laugh", "task": "f291d24f-29fd-47d2-b42f-1bf6bff1c6c2", "action": "bursts out laughing"},
-    {"id": "M07-guilty", "task": "a4f93cc9-a4cc-4521-9b09-8efd270f200c", "action": "guilty shrug, rubs back of neck"},
-    {"id": "M08-idea", "task": "657c93dc-42c3-4843-a161-78f1789bb237", "action": "thinks, gets an idea, raises a finger"},
-    {"id": "M09-sigh", "task": "c4c0e1f3-ea82-4a4c-8564-c2f4fedd1276", "action": "long tired sigh, slumps"},
-    {"id": "M10-phone-down", "task": "806f1429-bacc-4254-be25-6c79f9547727", "action": "puts phone away in hoodie pocket, relieved smile"},
-    {"id": "M11-talk", "task": "3e9da258-e606-4b18-8ae1-224faa0eb212", "action": "talks to camera with small gestures"},
-    {"id": "M12-sideeye", "task": "b9d0f3ad-e516-4c5a-a5de-4eeb19c2531d", "action": "sceptical side-eye, eyebrow up, crosses arms"},
-    {"id": "D01-shrug", "task": "d7b7cf6c-b3ff-41b3-a1e9-28dda5ced11d", "action": "smug shrug, shakes head"},
-    {"id": "D02-laugh", "task": "861340da-3ccd-4213-bf96-7510e25c27ae", "action": "laughs heartily"},
-    {"id": "D03-wave", "task": "ee529895-4a0f-4e3b-a11f-b36c6fdd18b8", "action": "waves hello, grinning"},
-    {"id": "D04-think", "task": "4b0b5465-1b7e-4f14-bada-a5ddf7696f00", "action": "thinks, looks up, nods as he understands"},
-    {"id": "A01-think", "task": "37eb1ca7-9dde-46e1-b4e3-a704d2053955", "action": "thinks, nods knowingly"},
-    {"id": "A02-laugh", "task": "1387a45a-00a4-453f-9228-0715c95a78c3", "action": "laughs warmly"},
-    {"id": "A03-wave", "task": "40f4c004-2dcb-4232-8f14-662189397757", "action": "waves hello, gentle"},
-    {"id": "A04-tsk", "task": "d24e80d3-d5cf-43e9-90b6-ee2ffffdccfd", "action": "disapproving side-eye, head shake, finger wag"}
-  ]
+    {
+      "id": "M01-yawn",
+      "task": "fb485deb-58e7-49c0-b38c-f67887f2b09e",
+      "action": "big yawn, hand to mouth, two-arm stretch, slump",
+      "file": "public/clips/M01-yawn.mp4",
+      "review": "good; one smeared hand frame ~2.5 s"
+    },
+    {
+      "id": "M01-yawn-kling",
+      "task": "bb384e81-665b-453f-b0f2-0262565a7636",
+      "model": "kling4-frames 1080p",
+      "action": "same as M01 (model comparison)",
+      "file": "public/clips/M01-yawn-kling.mp4",
+      "review": "good, more expressive than Seedance (1,650 vs 1,138 credits)"
+    },
+    {
+      "id": "M02-scroll-doze",
+      "task": "6837b4fd-1837-433b-b0d3-a1331918dcda",
+      "action": "scrolls phone, eyelids droop, head nods, jerks awake",
+      "file": "public/clips/M02-scroll-doze.mp4",
+      "review": "good; blue phone glow on face, dozes, jolts awake"
+    },
+    {
+      "id": "M03-realise",
+      "task": "ab65e253-70ec-49b9-a89a-dac054487b85",
+      "action": "realises something, eyes wide, hands to cheeks",
+      "file": "public/clips/M03-realise.mp4",
+      "review": "very good"
+    },
+    {
+      "id": "M04-forgot",
+      "task": "1d47c5d0-e86f-433b-88bb-1cfa52644687",
+      "action": "tries to remember, scratches head, awkward shrug",
+      "file": "public/clips/M04-forgot.mp4",
+      "review": "very good"
+    },
+    {
+      "id": "M05-wave",
+      "task": "60baea29-4b44-4813-a937-8cd1d707b6b1",
+      "action": "waves hello, happy bounce",
+      "file": "public/clips/M05-wave.mp4",
+      "review": "good"
+    },
+    {
+      "id": "M06-laugh",
+      "task": "f291d24f-29fd-47d2-b42f-1bf6bff1c6c2",
+      "action": "bursts out laughing",
+      "file": "public/clips/M06-laugh.mp4",
+      "review": "good"
+    },
+    {
+      "id": "M07-guilty",
+      "task": "a4f93cc9-a4cc-4521-9b09-8efd270f200c",
+      "action": "guilty shrug, rubs back of neck",
+      "file": "public/clips/M07-guilty.mp4",
+      "review": "very good"
+    },
+    {
+      "id": "M08-idea",
+      "task": "657c93dc-42c3-4843-a161-78f1789bb237",
+      "action": "thinks, gets an idea, raises a finger",
+      "file": "public/clips/M08-idea.mp4",
+      "review": "good; eyes glow white for a moment at the \"idea\" beat (trim if unwanted)"
+    },
+    {
+      "id": "M09-sigh",
+      "task": "c4c0e1f3-ea82-4a4c-8564-c2f4fedd1276",
+      "action": "long tired sigh, slumps",
+      "file": "public/clips/M09-sigh.mp4",
+      "review": "use the first 3-4 s; body squashes shorter at the end"
+    },
+    {
+      "id": "M10-phone-down",
+      "task": "806f1429-bacc-4254-be25-6c79f9547727",
+      "action": "puts phone away in hoodie pocket, relieved smile",
+      "file": "public/clips/M10-phone-down.mp4",
+      "review": "good"
+    },
+    {
+      "id": "M11-talk",
+      "task": "3e9da258-e606-4b18-8ae1-224faa0eb212",
+      "action": "talks to camera with small gestures",
+      "file": "public/clips/M11-talk.mp4",
+      "review": "very good"
+    },
+    {
+      "id": "M12-sideeye",
+      "task": "b9d0f3ad-e516-4c5a-a5de-4eeb19c2531d",
+      "action": "sceptical side-eye, eyebrow up, crosses arms",
+      "file": "public/clips/M12-sideeye.mp4",
+      "review": "very good"
+    },
+    {
+      "id": "D01-shrug",
+      "task": "d7b7cf6c-b3ff-41b3-a1e9-28dda5ced11d",
+      "action": "smug shrug, shakes head",
+      "file": "public/clips/D01-shrug.mp4",
+      "review": "very good"
+    },
+    {
+      "id": "D02-laugh",
+      "task": "861340da-3ccd-4213-bf96-7510e25c27ae",
+      "action": "laughs heartily",
+      "file": "public/clips/D02-laugh.mp4",
+      "review": "good, subtle motion"
+    },
+    {
+      "id": "D03-wave",
+      "task": "ee529895-4a0f-4e3b-a11f-b36c6fdd18b8",
+      "action": "waves hello, grinning",
+      "file": "public/clips/D03-wave.mp4",
+      "review": "usable; hops, trousers wobble mid-jump"
+    },
+    {
+      "id": "D04-think",
+      "task": "98e81ec1-fd03-4902-8cde-da1ce65ca162",
+      "action": "thinks, looks up, nods as he understands",
+      "failed_attempt": "4b0b5465-1b7e-4f14-bada-a5ddf7696f00",
+      "file": "public/clips/D04-think.mp4",
+      "review": "good (retry; first attempt refused by the provider, credits refunded)"
+    },
+    {
+      "id": "A01-think",
+      "task": "37eb1ca7-9dde-46e1-b4e3-a704d2053955",
+      "action": "thinks, nods knowingly",
+      "file": "public/clips/A01-think.mp4",
+      "review": "good"
+    },
+    {
+      "id": "A02-laugh",
+      "task": "1387a45a-00a4-453f-9228-0715c95a78c3",
+      "action": "laughs warmly",
+      "file": "public/clips/A02-laugh.mp4",
+      "review": "good"
+    },
+    {
+      "id": "A03-wave",
+      "task": "40f4c004-2dcb-4232-8f14-662189397757",
+      "action": "waves hello, gentle",
+      "file": "public/clips/A03-wave.mp4",
+      "review": "good"
+    },
+    {
+      "id": "A04-tsk",
+      "task": "d24e80d3-d5cf-43e9-90b6-ee2ffffdccfd",
+      "action": "disapproving side-eye, head shake, finger wag",
+      "file": "public/clips/A04-tsk.mp4",
+      "review": "very good"
+    }
+  ],
+  "credits": {
+    "start": 24551,
+    "end": 141,
+    "kling_clip": 1650,
+    "seedance_clip": 1138
+  }
 }
