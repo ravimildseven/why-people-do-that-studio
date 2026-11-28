@@ -2,7 +2,8 @@ import React from 'react';
 import {AbsoluteFill, Audio, Easing, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {K, Background} from '../kinetic/Design';
 import {INK} from '../kit/Person';
-import {clamp, Pop, Line, Tag, Stack, Spoken, SourceLine, MikaHead, Badge, blinkAt} from '../kinetic/Kit';
+import {clamp, Pop, Line, Tag, Stack, Spoken, SourceLine} from '../kinetic/Kit';
+import {ClipFigure, ClipBadge} from '../kinetic/Clips';
 import lines from '../../public/vo/s01v4/lines.json';
 
 // Short S01 v4: "Why are you still scrolling?" in the POV + kinetic-type design, with Mika as the face.
@@ -39,14 +40,9 @@ const Hook: React.FC = () => {
   return (
     <AbsoluteFill>
       <Background glow={{x: 540, y: 1150, r: 700, color: K.blue, o: flicker}} />
+      {/* acting clip M02: scrolling in bed, dozes off, jolts awake (first frame = our rig render) */}
+      <ClipFigure clip="M02-scroll-doze" from={0} left={151} top={453} scale={0.72} />
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-        <g transform={`translate(540 1080) scale(${1 + f * 0.0006}) translate(-540 -1080)`}>
-          <MikaHead x={540} y={1080} s={1.9} e="scrollZombie" id="h1" blink={blinkAt(f + 30)} />
-          <g transform="translate(560 1470) rotate(-6)">
-            <rect x={-150} y={-300} width={300} height={600} rx={48} fill="#151829" stroke={INK} strokeWidth={10} />
-            <circle cx={-80} cy={-230} r={26} fill="#2a2f45" stroke={INK} strokeWidth={5} />
-          </g>
-        </g>
         <path d="M -20 1620 C 160 1560 300 1660 520 1600 C 720 1546 880 1650 1100 1580 L 1100 1940 L -20 1940 Z" fill="#2b3370" />
       </svg>
       {/* headline is fully on screen from frame 0 (first thing people see in the feed) */}
@@ -122,9 +118,7 @@ const Why: React.FC = () => {
       </Stack>
       <Spoken text="Going to bed later than you planned, when nothing is stopping you." from={def0} to={START.N3 + LINES.N3.frames} top={760} />
       <SourceLine text="Kroese et al., 2014 · Frontiers in Psychology" top={900} from={def0 + 20} />
-      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-        <Badge cx={540} cy={1250} r={250} e="guilty" id="b3" from={def0} />
-      </svg>
+      <ClipBadge clip="M07-guilty" from={def0} cx={540} cy={1250} r={250} />
     </AbsoluteFill>
   );
 };
@@ -164,8 +158,8 @@ const OnlyTime: React.FC = () => {
         })}
         <text x={x0} y={y - 22} fontFamily="InterSB" fontSize={30} fill={K.mute}>7 AM</text>
         <text x={x1} y={y - 22} textAnchor="end" fontFamily="InterSB" fontSize={30} fill={K.mute}>2 AM</text>
-        <Badge cx={540} cy={1260} r={200} e="tired" id="b4" from={at('N4', 'only') + 4} />
       </svg>
+      <ClipBadge clip="M09-sigh" from={at('N4', 'only') + 4} cx={540} cy={1260} r={200} maxFrames={110} />
     </AbsoluteFill>
   );
 };
@@ -238,9 +232,7 @@ const Evidence: React.FC = () => {
       </Stack>
       <Spoken text="If–then plans helped people reach the goals they set." from={START.N6} to={START.N6 + LINES.N6.frames} top={880} />
       <SourceLine text="Gollwitzer & Sheeran, 2006 · review of 94 studies" top={1030} from={START.N6 + 20} />
-      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-        <Badge cx={540} cy={1290} r={170} e="curious" id="b6" from={SCENES[5] + 20} />
-      </svg>
+      <ClipBadge clip="M08-idea" from={SCENES[5] + 20} cx={540} cy={1290} r={170} />
     </AbsoluteFill>
   );
 };
@@ -254,9 +246,9 @@ const Payoff: React.FC = () => {
       <AbsoluteFill style={{background: `linear-gradient(180deg, #ffcf8a ${0}%, #ff9f7a 55%, #7a5aa8 100%)`}} />
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
         <circle cx={540} cy={1500 - sun * 300} r={260} fill="#fff1c1" opacity={0.85} />
-        <MikaHead x={540} y={1120} s={1.8} e="happy" id="p7" />
         <path d="M -20 1600 C 160 1540 300 1640 520 1580 C 720 1526 880 1630 1100 1560 L 1100 1940 L -20 1940 Z" fill="#7a5aa8" />
       </svg>
+      <ClipBadge clip="M05-wave" from={SCENES[6] + 4} cx={540} cy={1120} r={280} />
       <Tag text="7:00 AM · Rested" color={K.cream} from={SCENES[6]} />
       <Stack top={250}>
         <Line text="Try it" size={150} color={K.ink} from={at('N7', 'try')} />

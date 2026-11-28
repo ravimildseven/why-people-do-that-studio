@@ -2,7 +2,8 @@ import React from 'react';
 import {AbsoluteFill, Audio, Easing, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {K, Background} from '../kinetic/Design';
 import {INK} from '../kit/Person';
-import {clamp, Pop, Line, Tag, Stack, Spoken, SourceLine, MikaHead, Badge, blinkAt, phraseFrame} from '../kinetic/Kit';
+import {clamp, Pop, Line, Tag, Stack, Spoken, SourceLine, phraseFrame} from '../kinetic/Kit';
+import {ClipFigure, ClipBadge} from '../kinetic/Clips';
 import lines from '../../public/vo/s02/lines.json';
 
 // Short S02: "Why you forget names in 3 seconds" (episodes/s02-names/SCRIPT.md)
@@ -64,15 +65,11 @@ const FadingName: React.FC<{name: string; from: number; to: number}> = ({name, f
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
   const gone = at('N1', 'gone');
-  const shocked = f >= gone;
   return (
     <AbsoluteFill>
       <Background glow={{x: 620, y: 1200, r: 650, color: K.blue, o: 0.3}} />
-      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-        <g transform={`translate(640 1230) scale(${1 + f * 0.0005}) translate(-640 -1230)`}>
-          <MikaHead x={640} y={1230} s={1.6} e={shocked ? 'shocked' : 'neutral'} id="h" blink={blinkAt(f + 20)} />
-        </g>
-      </svg>
+      {/* acting clip M04: thinks, scratches her head trying to remember, awkward smile */}
+      <ClipFigure clip="M04-forgot" from={0} left={262} top={690} scale={0.7} />
       <Bubble x={64} y={740} w={640} still>
         Hi, I’m <FadingName name="Priya!" from={at('N1', 'Three')} to={gone} />
       </Bubble>
@@ -97,9 +94,7 @@ const Problem: React.FC = () => {
         <Line text="gone." size={170} block={K.coral} from={SCENES[1] + 10} />
       </Stack>
       <Bubble x={64} y={720} w={600} from={SCENES[1] + 6}>Hi, I’m <span style={{color: K.coral}}>???</span></Bubble>
-      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-        <Badge cx={680} cy={1250} r={200} e={f >= at('N2', 'nodded') ? 'guilty' : 'neutral'} id="p2" from={SCENES[1] + 14} />
-      </svg>
+      <ClipBadge clip="M03-realise" from={SCENES[1] + 14} cx={680} cy={1250} r={200} />
       <Spoken text="Your brain was busy with something else." from={at('N2', 'But')} to={START.N2 + LINES.N2.frames} top={925} size={46} />
     </AbsoluteFill>
   );
@@ -167,9 +162,7 @@ const Rehearse: React.FC = () => {
       {/* their line shrinks and fades; yours takes over */}
       <Bubble x={64} y={700} w={430} still scale={1 - 0.45 * k} opacity={1 - 0.75 * k} size={56}>“Priya”</Bubble>
       <Bubble x={300} y={860} w={700} tail="right" from={SCENES[3] + 8} scale={0.75 + 0.25 * k} size={58}>“Hi! I’m Mika, I work in…”</Bubble>
-      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-        <Badge cx={640} cy={1290} r={170} e="sideEye" id="r4" from={SCENES[3] + 16} />
-      </svg>
+      <ClipBadge clip="M11-talk" from={SCENES[3] + 16} cx={640} cy={1290} r={170} />
     </AbsoluteFill>
   );
 };
@@ -187,13 +180,13 @@ const Fix: React.FC = () => {
       </Stack>
       <Bubble x={250} y={760} w={760} tail="right" from={say} size={62}>“Nice to meet you, <Hi>Priya</Hi>.”</Bubble>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-        <MikaHead x={560} y={1260} s={1.35} e={f >= say ? 'happy' : 'curious'} id="f5" blink={blinkAt(f)} />
         {f >= say &&
           [0, 1, 2].map((i) => {
             const o = interpolate((f - say + i * 6) % 24, [0, 12, 24], [0, 1, 0]);
             return <path key={i} d={`M ${830 + i * 34} ${1160 - i * 26} q 30 70 0 140`} fill="none" stroke={K.yellow} strokeWidth={10} strokeLinecap="round" opacity={o} />;
           })}
       </svg>
+      <ClipBadge clip="M05-wave" from={say - 12} cx={560} cy={1260} r={230} />
     </AbsoluteFill>
   );
 };
@@ -242,9 +235,9 @@ const Payoff: React.FC = () => {
       </Stack>
       <Bubble x={250} y={700} w={760} tail="right" from={SCENES[6] + 10} size={60}>“Nice to meet you, <Hi>Priya</Hi>!”</Bubble>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-        <MikaHead x={560} y={1220} s={1.55} e="happy" id="p7" blink={0} />
         <path d="M -20 1600 C 160 1540 300 1640 520 1580 C 720 1526 880 1630 1100 1560 L 1100 1940 L -20 1940 Z" fill="#7a5aa8" />
       </svg>
+      <ClipBadge clip="M06-laugh" from={SCENES[6] + 4} cx={560} cy={1200} r={260} />
       {f === S02_DURATION - 1 && <AbsoluteFill style={{background: '#fffaf0'}} />}
     </AbsoluteFill>
   );
