@@ -46,7 +46,8 @@ each with **one verified psychology fact**. Read `README.md`, `CHARACTER-GUIDE.m
   name out loud (production effect, MacLeod et al. 2010). Shared kinetic blocks live in `src/kinetic/Kit.tsx`.
 - **Acting clips (Nov 28):** 21 AI-animated clips of the cast in `public/clips/` (see `library/CLIPS.md`), made with
   SJinn from our own rig renders. Use them via `src/kinetic/Clips.tsx` (`ClipFigure`, `ClipBadge`) instead of static
-  Mika heads/badges. S01 and S02 now use them (owner is replacing the scheduled uploads with these renders).
+  Mika heads/badges. **Rotate:** check `used_in` in `library/clips.json`, no clip within ~3 Shorts, a fresh hook clip
+  per Short, record each use. S01 and S02 now use them (owner is replacing the scheduled uploads with these renders).
 - **Open (owner):** review S01/S02 with clips; choose the next topics (Dec 1).
 - **Format (owner-approved, Nov 26): POV + kinetic type with Mika as the face.** Big animated words (Inter Display,
   `src/kinetic/Design.tsx`) carry the story; graphics show the numbers; Mika appears only as close-ups and reaction

@@ -20,3 +20,12 @@ background, so characters stay on-model and the clips drop straight into the lay
 **Using a clip in a Short:** `<OffthreadVideo src={staticFile('clips/M03-realise.mp4')} />` in a scene, full
 frame or cropped to the upper body; put the kinetic headline on top. Text stays out of the bottom 430 px.
 Never add on-screen text from the clip itself (there is none) — all text is composited in code.
+
+## Rotation (keep the channel from looking repetitive)
+- Don't reuse a clip within ~3 Shorts, and give every Short its own **hook** clip.
+- Use partial beats (one clip has several), different framing (full figure, badge, tight face crop) and the free
+  rig expressions for quick reactions; save clips for real body acting.
+- Never mirror a clip: Mika's pencil, fringe and earrings are one-sided.
+- Record every use in `library/clips.json` → `used_in`. Unused so far: M01, M10, M12, all of Dev and Aaji.
+- New topic-specific actions: generate more clips the same way (start frame from `ClipFrames`), ~1,100–1,650 SJinn
+  credits each.
