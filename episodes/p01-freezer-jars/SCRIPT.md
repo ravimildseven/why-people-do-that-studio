@@ -51,3 +51,11 @@ wall clock / freezer display ticks from 10:00 to 12:00 and −2 °C to −18 °C
 Why do people leave space at the top of jars before freezing? Water expands by about 9% when it turns to ice
 (USGS). Fill a jar to the brim and the ice has nowhere to go but the glass. Leave ½–1 inch (about 2 cm) of
 headspace (National Center for Home Food Preservation).
+
+## Build notes (Nov 29, 2026)
+- Composition `P01-HalfJar` (`src/parable/P01HalfJar.tsx`): 28 shots, one per phrase, camera always moving except the
+  locked signature macro; 1–2-word captions at y 68.5%. Sets in `src/parable/Sets.tsx`, jar in `src/parable/Jar.tsx`.
+- Built in our 2D code style (no Blender in the cloud). Reference cuts matched at f114, f335, f827.
+- **dissect check vs the reference: 89/100** (cuts 0.99, motion 0.79, pace 0.95, loudness 1.00, format 1.00,
+  brightness curve 0.64: our "rival wins" stretch is brighter than the reference's).
+- Master: two-pass loudnorm (linear) → −14.2 LUFS, true peak −2.1 dBTP.

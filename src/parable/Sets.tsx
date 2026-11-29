@@ -110,8 +110,8 @@ export const Street: React.FC<{id: string; heat?: number}> = ({id, heat = 1}) =>
 );
 
 // ---------------------------------------------------------------- cold store
-export const ColdStore: React.FC<{id: string; dark?: number; shelves?: 'empty' | 'split' | 'dev'; freeze?: number; devCrack?: number; devBurst?: number[]; aajiFill?: number; door?: number}> = ({
-  id, dark = 0, shelves = 'split', freeze = 0, devCrack = 0, devBurst = [], door = 0,
+export const ColdStore: React.FC<{id: string; dark?: number; shelves?: 'empty' | 'split' | 'dev'; freeze?: number; devCrack?: number; devBurst?: number[]; aajiFill?: number; door?: number; garland?: boolean; tags?: boolean}> = ({
+  id, dark = 0, shelves = 'split', freeze = 0, devCrack = 0, devBurst = [], door = 0, garland = false, tags = false,
 }) => (
   <g>
     <defs>
@@ -127,17 +127,31 @@ export const ColdStore: React.FC<{id: string; dark?: number; shelves?: 'empty' |
     {[560, 940, 1320].map((y, r) => (
       <g key={y}>
         <rect x={-300} y={y} width={1680} height={24} fill="#9aa6ae" {...o()} />
+        {tags && shelves === 'split' && <rect x={-300} y={y} width={1060} height={24} fill="#c4553b" {...o()} />}
+        {tags && shelves === 'split' && <rect x={760} y={y} width={620} height={24} fill="#3f8f86" {...o()} />}
         {shelves !== 'empty' &&
           Array.from({length: 7}).map((_, i) => {
             const dev = shelves === 'dev' || i >= 4;
             const k = r * 7 + i;
             const b = dev ? devBurst[k % devBurst.length] ?? 0 : 0;
             return (
-              <g key={i} transform={`translate(${-150 + i * (dev ? 190 : 230)} ${y}) scale(0.58)`}>
+              <g key={i} transform={`translate(${shelves === 'dev' ? -150 + i * 190 : dev ? 830 + (i - 4) * 160 : -150 + i * 230} ${y}) scale(0.58)`}>
                 <Jar id={`${id}c${k}`} fill={dev ? 1 : 0.86} freeze={freeze} frost={freeze} crack={dev ? devCrack : 0} burst={b} />
+                {tags && !dev && <path d="M 104 -286 l 16 0 l 0 38 l -16 0" fill="none" stroke="#ffd166" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />}
               </g>
             );
           })}
+      </g>
+    ))}
+    {/* festival marigold garlands (the prize) */}
+    {garland && [0, 1].map((g) => (
+      <g key={'g' + g}>
+        {Array.from({length: 15}).map((_, i) => {
+          const t = i / 14;
+          const x = -150 + g * 640 + t * 640;
+          const y = 140 + Math.sin(Math.PI * t) * 150;
+          return <circle key={i} cx={x} cy={y} r={22} fill={i % 2 ? '#f2a23a' : '#e8735a'} {...o(4)} />;
+        })}
       </g>
     ))}
     {/* frost creeping in from the edges */}

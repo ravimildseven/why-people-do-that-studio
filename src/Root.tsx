@@ -8,6 +8,7 @@ import {S01v4Kinetic, S01V4_DURATION} from './shorts/S01v4Kinetic';
 import {S02Names, S02_DURATION} from './shorts/S02Names';
 import {ClipFrames, CLIP_FRAMES} from './library/ClipFrames';
 import {StyleP01} from './parable/StyleP01';
+import {P01HalfJar, P01_DURATION} from './parable/P01HalfJar';
 import {useChannelFonts} from './kit/Overlays';
 
 const WithFonts: React.FC<{C: React.FC}> = ({C}) => {
@@ -21,9 +22,11 @@ const KStyle = () => <WithFonts C={KineticStyle} />;
 const S01v4 = () => <WithFonts C={S01v4Kinetic} />;
 const S02 = () => <WithFonts C={S02Names} />;
 const P01Style = () => <WithFonts C={StyleP01} />;
+const P01 = () => <WithFonts C={P01HalfJar} />;
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="P01-HalfJar" component={P01} durationInFrames={P01_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="P01-Style" component={P01Style} durationInFrames={4} fps={30} width={1080} height={1920} />
     <Composition id="ClipFrames" component={ClipFrames} durationInFrames={CLIP_FRAMES.length} fps={30} width={1080} height={1920} />
     <Composition id="S02-Names" component={S02} durationInFrames={S02_DURATION} fps={30} width={1080} height={1920} />

@@ -72,3 +72,29 @@ export const AAJI: Look = {
 };
 
 export const CAST = [MIKA, DEV, AAJI];
+
+// Background neighbours (street crowd only, never leads). Their colours stay clear of the cast's main colours.
+export const NEIGHBOUR_A: Look = {
+  ...DEV,
+  name: 'Neighbour A',
+  skin: '#d39a6a',
+  skinShade: '#b27a4e',
+  hair: 'curly',
+  hairColor: '#5a3a2a',
+  hairShine: '#7a5440',
+  topColor: '#e8735a',
+  topShade: '#c4573f',
+  bottom: '#5b4a3a',
+  stubble: false,
+  hip: 166,
+};
+export const NEIGHBOUR_B: Look = {
+  ...DEV,
+  name: 'Neighbour B',
+  skin: '#a8714a',
+  skinShade: '#8a5a38',
+  hairColor: '#1f1a1c',
+  topColor: '#6a9fd8',
+  topShade: '#4f80b8',
+  bottom: '#3a3f4b',
+};
