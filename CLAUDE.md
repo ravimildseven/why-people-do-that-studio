@@ -1,8 +1,9 @@
 # Why People Do That studio: instructions for AI coding sessions
 
 YouTube channel **Why People Do That** (owner: Ravikiran). Short animated plays about everyday behaviour,
-each with **one verified psychology fact**. Read `README.md`, `CHARACTER-GUIDE.md` and the episode's
-`episodes/<id>/SCRIPT.md` before changing anything.
+each with **one verified psychology fact**. Read `README.md`, `CHARACTER-GUIDE.md`, `docs/HANDOFF.md` (history and
+decisions) and the episode's `episodes/<id>/SCRIPT.md` before changing anything. Fresh cloud session: run
+`npm install` and `npm run tts:setup` once.
 
 ## Format
 - **Shorts (main format):** 9:16, 1080×1920, 30 fps, about 20–40 s. A play that *shows* the behaviour.
