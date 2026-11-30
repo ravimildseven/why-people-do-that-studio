@@ -33,3 +33,13 @@ export const chunkLine = (text: string, start: number, frames: number): Chunk[] 
     return {text: g.replace(/[,.]$/, ''), from, to};
   });
 };
+
+// Hint line: a small question/answer line at the top of the frame, below the Shorts top bar and the chips
+// (chips sit at y 170–250). Same look as the captions (white, thick ink outline, soft shadow) but smaller, in Baloo.
+// Kept left of the right-hand UI (x 930). `opacity` comes from the caller so it fades with its beat.
+export const HintLine: React.FC<{text: string; opacity: number}> = ({text, opacity}) => (
+  <div style={{position: 'absolute', left: 40, right: 150, top: 290, textAlign: 'center', fontFamily: 'Baloo', fontWeight: 800, fontSize: 58, lineHeight: 1.1, opacity, transform: `translateY(${(1 - opacity) * -12}px)`}}>
+    <span style={{position: 'absolute', left: 0, right: 0, color: INK, WebkitTextStroke: `14px ${INK}`, filter: 'drop-shadow(0 5px 5px rgba(0,0,0,0.35))'}}>{text}</span>
+    <span style={{position: 'relative', color: '#ffffff'}}>{text}</span>
+  </div>
+);

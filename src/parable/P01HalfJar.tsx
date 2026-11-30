@@ -4,7 +4,7 @@ import {Person, INK, Look, Pose, Expression} from '../kit/Person';
 import {MIKA, AAJI, DEV, NEIGHBOUR_A, NEIGHBOUR_B} from '../cast';
 import {Kitchen, CounterFront, Street, ColdStore} from './Sets';
 import {Jar} from './Jar';
-import {WordCaption, chunkLine} from './Caption';
+import {WordCaption, HintLine, chunkLine} from './Caption';
 import {GapBracket} from './StyleP01';
 import lines from '../../public/vo/p01/lines.json';
 
@@ -246,6 +246,12 @@ export const P01HalfJar: React.FC = () => {
   // captions
   const chunks = IDS.flatMap((id) => chunkLine(TEXT[id], START[id], LINES[id].frames));
   const cap = chunks.find((c) => f >= c.from && f < c.to + 3);
+  // hints: the question during N01 (hook), the answer during the locked macro (N14–N15); each fades with its beat
+  const fade = (a: number, b: number) => interpolate(f, [a, a + 8, b - 8, b], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const hints = [
+    {text: 'Why leave the gap?', o: fade(START.N01 + 16, START.N01 + LINES.N01.frames + 6)},
+    {text: 'Ice needs 9% more room', o: fade(START.N14 + 4, START.N16)},
+  ];
   return (
     <AbsoluteFill style={{background: shot.bg ?? '#e9c79a'}}>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
@@ -255,6 +261,7 @@ export const P01HalfJar: React.FC = () => {
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 75% 60% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%)'}} />
       {shot.chips?.(f, k)}
       {cap && <WordCaption text={cap.text} />}
+      {hints.map((h) => h.o > 0 && <HintLine key={h.text} text={h.text} opacity={h.o} />)}
       {/* sound */}
       <Audio src={staticFile('music/p01-bed.wav')} volume={0.13} />
       {IDS.map((id) => (

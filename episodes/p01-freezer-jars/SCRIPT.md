@@ -65,3 +65,8 @@ headspace (National Center for Home Food Preservation).
   both reframed. The Dev shot keeps a strong pan-and-push (zoom 1.0 → 1.35) so motion stays high. dissect
   check after the fix: 86/100. Rule for future parables: check every second against the right-hand UI line
   before shipping.
+- **v3 (Nov 30): two hint lines** so a first-time viewer knows why the jars crack (narration, shots, camera and
+  audio unchanged). "Why leave the gap?" during N01 (0.7–3.6 s) and "Ice needs 9% more room" during the locked macro,
+  N14–N15 (41.8–45.5 s). `HintLine` in `src/parable/Caption.tsx`: Baloo 800, 58 px, white with an ink outline, top 290
+  (under the chips, above the action), kept left of x 930, fades in and out with its beat. The 9% figure is the USGS
+  fact above. Master unchanged: −14.2 LUFS, −2.1 dBTP. Checked frames at 3 s, 24 s (Dev fully in frame) and 44 s.
