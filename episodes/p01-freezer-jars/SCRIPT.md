@@ -59,3 +59,7 @@ headspace (National Center for Home Food Preservation).
 - **dissect check vs the reference: 89/100** (cuts 0.99, motion 0.79, pace 0.95, loudness 1.00, format 1.00,
   brightness curve 0.64: our "rival wins" stretch is brighter than the reference's).
 - Master: two-pass loudnorm (linear) → −14.2 LUFS, true peak −2.1 dBTP.
+- **Fix (Nov 30, owner review):** Dev was half out of frame (face in the Shorts right-hand UI) for the whole
+  "rival wins" beat (~22–26 s). Reframed: Dev and the jar moved together, camera pulled back. A full-film check at
+  1 fps against the x = 930 UI line also caught Aaji crossing it in the hook and at "won't fill a single one";
+  both reframed. Rule for future parables: check every second against the right-hand UI line before shipping.

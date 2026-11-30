@@ -96,16 +96,17 @@ const C = (x: number, y: number, z: number): Cam => ({x, y, z});
 
 const SHOTS: Shot[] = [
   // ---- HOOK: the strange action + a number
-  {from: 0, cam: [C(560, 1000, 1.0), C(420, 960, 1.28)], draw: (f) => (
+  {from: 0, cam: [C(540, 1000, 1.0), C(520, 975, 1.1)], draw: (f) => (
     <g>
       <Kitchen variant="aaji" id="a1" />
-      <P look={AAJI} x={900} y={1520} s={1.25} pose="think" e="curious" id="p1" blink={blinkAt(f)} />
+      <P look={AAJI} x={700} y={1520} s={1.25} pose="think" e="curious" id="p1" blink={blinkAt(f)} />
       <CounterFront variant="aaji" />
       <g transform="translate(300 1300) scale(1.35)">
         <Jar id="hj" fill={0.86} />
         <GapBracket gapTop={-286} gapBottom={-248} x={104} />
       </g>
-      <text x={470} y={965} fontFamily="InterBlack" fontSize={54} fill="#ffd166" stroke={INK} strokeWidth={10} paintOrder="stroke">2 cm</text>
+      <rect x={218} y={778} width={164} height={68} rx={16} fill={INK} />
+      <text x={300} y={830} textAnchor="middle" fontFamily="InterBlack" fontSize={58} fill="#ffd166">2 cm</text>
     </g>
   )},
   {from: ph('N01', 'every'), cam: [C(380, 1100, 1.15), C(760, 1100, 1.15)], draw: () => (
@@ -145,23 +146,23 @@ const SHOTS: Shot[] = [
     const talk = i >= 0 && i < LINES.N06.mouth.length ? LINES.N06.mouth[i] : 0;
     return <g><Kitchen variant="aaji" id="a6" /><g transform="translate(640 1640)"><Person look={MIKA_RED} idPrefix="p7" pose="shrug" expression="shocked" talk={talk} /><Steam x={-150} y={-560} k={1} /><Steam x={150} y={-560} k={1} /></g></g>;
   }},
-  {from: START.N07, cam: [C(980, 1080, 1.5), C(700, 940, 2.05)], draw: (f) => (
+  {from: START.N07, cam: [C(980, 1080, 1.5), C(880, 960, 1.9)], draw: (f) => (
     <g><Kitchen variant="aaji" id="a7" /><P look={AAJI} x={880} y={1520} s={1.25} pose="rest" e="sideEye" id="p8" /><CounterFront variant="aaji" /><g transform="translate(560 1290) scale(1.1)"><Jar id="j7" fill={0.86} /></g></g>
   )},
   // ---- RIVAL WINS
-  {from: START.N08, cam: [C(260, 880, 1.2), C(440, 1090, 1.8)], draw: (f) => {
+  {from: START.N08, cam: [C(470, 960, 1.15), C(480, 1020, 1.35)], draw: (f) => {
     const fill = interpolate(f, [START.N08, ph('N08', 'perfectly')], [0.55, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-    return <g><Kitchen variant="dev" id="d1" /><P look={DEV} x={760} y={1560} s={1.3} pose="rest" e="happy" id="p9" /><CounterFront variant="dev" /><g transform="translate(330 1300) scale(1.35)"><Jar id="j8" fill={fill} /></g></g>;
+    return <g><Kitchen variant="dev" id="d1" /><P look={DEV} x={580} y={1560} s={1.3} pose="rest" e="happy" id="p9" /><CounterFront variant="dev" /><g transform="translate(300 1300) scale(1.3)"><Jar id="j8" fill={fill} /></g></g>;
   }},
   {from: ph('N08', 'fits ten'), cam: [C(620, 760, 1.25), C(900, 760, 1.25)], draw: () => <g><Kitchen variant="dev" id="d2" jars={8} /></g>},
   {from: START.N09 - 8, cam: [C(1000, 1000, 1.2), C(560, 1000, 1.2)], draw: () => <ColdStore id="cs2" shelves="split" tags dark={0.4} />},
   {from: ph('N09', 'while'), cam: [C(400, 1000, 1.6), C(160, 1000, 1.6)], draw: () => <ColdStore id="cs3" shelves="split" tags dark={0.4} />},
-  {from: START.N10, cam: [C(420, 1000, 1.1), C(600, 1000, 1.15)], draw: (f) => (
+  {from: START.N10, cam: [C(460, 1000, 1.05), C(540, 1000, 1.15)], draw: (f) => (
     <g>
       <Street id="st3" />
-      <P look={NEIGHBOUR_A} x={420} y={1500} s={0.9} pose="shrug" e="happy" id="n1" />
-      <P look={NEIGHBOUR_B} x={640} y={1520} s={0.95} pose="wave" e="happy" id="n2" />
-      <P look={DEV} x={880} y={1480} s={0.85} pose="shrug" e="sideEye" id="n3" />
+      <P look={NEIGHBOUR_A} x={300} y={1500} s={0.9} pose="shrug" e="happy" id="n1" />
+      <P look={NEIGHBOUR_B} x={500} y={1520} s={0.95} pose="wave" e="happy" id="n2" />
+      <P look={DEV} x={700} y={1480} s={0.85} pose="rest" e="sideEye" id="n3" />
     </g>
   )},
   {from: START.N11, cam: [C(700, 980, 1.2), C(860, 1000, 1.45)], draw: (f, k) => (
