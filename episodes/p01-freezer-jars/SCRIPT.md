@@ -62,4 +62,6 @@ headspace (National Center for Home Food Preservation).
 - **Fix (Nov 30, owner review):** Dev was half out of frame (face in the Shorts right-hand UI) for the whole
   "rival wins" beat (~22–26 s). Reframed: Dev and the jar moved together, camera pulled back. A full-film check at
   1 fps against the x = 930 UI line also caught Aaji crossing it in the hook and at "won't fill a single one";
-  both reframed. Rule for future parables: check every second against the right-hand UI line before shipping.
+  both reframed. The Dev shot keeps a strong pan-and-push (zoom 1.0 → 1.35) so motion stays high. dissect
+  check after the fix: 86/100. Rule for future parables: check every second against the right-hand UI line
+  before shipping.

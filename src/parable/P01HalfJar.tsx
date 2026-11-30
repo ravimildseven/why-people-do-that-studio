@@ -150,7 +150,7 @@ const SHOTS: Shot[] = [
     <g><Kitchen variant="aaji" id="a7" /><P look={AAJI} x={880} y={1520} s={1.25} pose="rest" e="sideEye" id="p8" /><CounterFront variant="aaji" /><g transform="translate(560 1290) scale(1.1)"><Jar id="j7" fill={0.86} /></g></g>
   )},
   // ---- RIVAL WINS
-  {from: START.N08, cam: [C(470, 960, 1.15), C(480, 1020, 1.35)], draw: (f) => {
+  {from: START.N08, cam: [C(400, 1080, 1.0), C(500, 990, 1.35)], draw: (f) => {
     const fill = interpolate(f, [START.N08, ph('N08', 'perfectly')], [0.55, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     return <g><Kitchen variant="dev" id="d1" /><P look={DEV} x={580} y={1560} s={1.3} pose="rest" e="happy" id="p9" /><CounterFront variant="dev" /><g transform="translate(300 1300) scale(1.3)"><Jar id="j8" fill={fill} /></g></g>;
   }},

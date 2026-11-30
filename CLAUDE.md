@@ -53,7 +53,8 @@ decisions) and the episode's `episodes/<id>/SCRIPT.md` before changing anything.
   image-to-video (Wan 2.2) on a GPU, 3) paid credits last. Plan and first step in `library/CLIPS.md`.
 - **Parable series (test, Nov 29):** P01 "The Half-Jar Lady" (`P01-HalfJar`, 66.5 s) built to a dissect blueprint of a
   reference Short (structure only): narrated stubborn-hero parable, principle never named on screen (fact + sources go in
-  the post text), 1–2-word captions, no headline card. Code in `src/parable/`. dissect check 89/100.
+  the post text), 1–2-word captions, no headline card. Code in `src/parable/`. dissect check 86/100 (after the
+  UI-safe reframe). Check every second against the right-hand UI line (x 930) before shipping.
 - **Mastering:** use two-pass `loudnorm` (linear) then `alimiter`; single-pass overshoots the true peak (see P01 SCRIPT).
 - **Open (owner):** review S01/S02 with clips; choose the next topics (Dec 1). Tell us what computer they have (for route 2).
 - **Format (owner-approved, Nov 26): POV + kinetic type with Mika as the face.** Big animated words (Inter Display,
