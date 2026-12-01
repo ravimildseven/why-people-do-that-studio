@@ -31,6 +31,9 @@ Never add on-screen text from the clip itself (there is none) — all text is co
   credits each.
 
 ## Future clips: in-house first (owner decision, Nov 28, 2026)
+**Progress (Dec 1):** `src/kinetic/RigActor.tsx` gives the rig keyframed acting (pose blends, expressions, blinks,
+breathing, nod/shake/tilt/bounce/wave, lip-sync). S03 uses it for every character, with no clips.
+
 Order to try for any new acting clip:
 
 1. **Code rig (default, free, unlimited, always on-model).** Extend `src/kit/Person.tsx` instead of buying clips.
