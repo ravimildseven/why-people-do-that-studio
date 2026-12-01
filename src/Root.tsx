@@ -7,6 +7,7 @@ import {KineticStyle} from './kinetic/StyleFrames';
 import {S01v4Kinetic, S01V4_DURATION} from './shorts/S01v4Kinetic';
 import {S02Names, S02_DURATION} from './shorts/S02Names';
 import {S03Doorway, S03_DURATION} from './shorts/S03Doorway';
+import {S04Yawns, S04_DURATION} from './shorts/S04Yawns';
 import {ClipFrames, CLIP_FRAMES} from './library/ClipFrames';
 import {StyleP01} from './parable/StyleP01';
 import {P01HalfJar, P01_DURATION} from './parable/P01HalfJar';
@@ -23,11 +24,13 @@ const KStyle = () => <WithFonts C={KineticStyle} />;
 const S01v4 = () => <WithFonts C={S01v4Kinetic} />;
 const S02 = () => <WithFonts C={S02Names} />;
 const S03 = () => <WithFonts C={S03Doorway} />;
+const S04 = () => <WithFonts C={S04Yawns} />;
 const P01Style = () => <WithFonts C={StyleP01} />;
 const P01 = () => <WithFonts C={P01HalfJar} />;
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="S04-Yawns" component={S04} durationInFrames={S04_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="S03-Doorway" component={S03} durationInFrames={S03_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="P01-HalfJar" component={P01} durationInFrames={P01_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="P01-Style" component={P01Style} durationInFrames={4} fps={30} width={1080} height={1920} />
