@@ -59,8 +59,12 @@ decisions) and the episode's `episodes/<id>/SCRIPT.md` before changing anything.
   (Radvansky & Copeland 2006) with the trap (walking back doesn't help) and the caveat (McFadyen et al. 2021 didn't
   always find it); fix: say it out loud (production effect). No numbers on screen (12%→19% unverified).
   **All acting is the in-house code rig** via `src/kinetic/RigActor.tsx`: use it by default for new Shorts.
+- **S04 "Why yawns are contagious"** (`S04-Yawns`, 43.3 s, Dec 1): Provine 1986 (55% vs 21%) → why it spreads
+  (a broadly tuned yawn detector, Provine 2005) → one idea: group alertness (Gallup 2022) → fix: breathe through your
+  nose / cool your forehead (Gallup & Gallup 2007, small study, no numbers on screen) → caveat → "did you just yawn?"
+  loop. Rig now has a `yawn` gesture (`RigActor`), `stretch` / `point` poses, `lookAt` and `glassesDrop`.
 - **Mastering:** use two-pass `loudnorm` (linear) then `alimiter`; single-pass overshoots the true peak (see P01 SCRIPT).
-- **Open (owner):** review S01/S02 with clips; review S03. Tell us what computer they have (for route 2).
+- **Open (owner):** review S01/S02 with clips; review S03 and S04. Tell us what computer they have (for route 2).
 - **Format (owner-approved, Nov 26): POV + kinetic type with Mika as the face.** Big animated words (Inter Display,
   `src/kinetic/Design.tsx`) carry the story; graphics show the numbers; Mika appears only as close-ups and reaction
   badges (head only). One female narrator (Kokoro `af_heart`), music bed from `tools/music/bed.py`. The puppet-play
