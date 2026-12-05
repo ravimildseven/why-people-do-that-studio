@@ -59,6 +59,10 @@ decisions) and the episode's `episodes/<id>/SCRIPT.md` before changing anything.
   (Radvansky & Copeland 2006) with the trap (walking back doesn't help) and the caveat (McFadyen et al. 2021 didn't
   always find it); fix: say it out loud (production effect). No numbers on screen (12%→19% unverified).
   **All acting is the in-house code rig** via `src/kinetic/RigActor.tsx`: use it by default for new Shorts.
+- **S04 "Why yawns are contagious"** (`S04-Yawns`, 43.3 s, Dec 1): Provine 1986 (55% vs 21%) → why it spreads
+  (a broadly tuned yawn detector, Provine 2005) → one idea: group alertness (Gallup 2022) → fix: breathe through your
+  nose / cool your forehead (Gallup & Gallup 2007, small study, no numbers on screen) → caveat → "did you just yawn?"
+  loop. Rig now has a `yawn` gesture (`RigActor`), `stretch` / `point` poses, `lookAt` and `glassesDrop`.
 - **S05 "Why some people apologize for everything"** (`S05-Apology`, 34.5 s, owner's episode #3, airs Dec 7): offense
   threshold (Schumann & Ross 2010); fix = the threshold test (practical step, labelled not from the study). First
   Short built to the owner's 7-beat brief: 1 s static thumbnail hold, headline docked at the top throughout, facts on

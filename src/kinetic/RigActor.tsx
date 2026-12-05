@@ -7,7 +7,7 @@ import {Person, Look, Expression, Pose, POSES, Arm, INK} from '../kit/Person';
 // and every actor breathes, blinks and can nod, shake its head, tilt, and lip-sync to a narration envelope.
 
 export type Key = {at: number; pose?: Pose; e?: Expression; arms?: {L: Arm; R: Arm}};
-export type Gesture = {at: number; dur: number; kind: 'nod' | 'shake' | 'tilt' | 'bounce' | 'wave'};
+export type Gesture = {at: number; dur: number; kind: 'nod' | 'shake' | 'tilt' | 'bounce' | 'wave' | 'yawn'};
 
 const ease = Easing.inOut(Easing.cubic);
 const lerpArm = (a: Arm, b: Arm, k: number): Arm => ({upper: a.upper + (b.upper - a.upper) * k, fore: a.fore + (b.fore - a.fore) * k, hand: k < 0.5 ? a.hand : b.hand});
@@ -34,7 +34,7 @@ export const blinkFor = (f: number, seed = 0) => {
 };
 
 const gestureAt = (gs: Gesture[], f: number) => {
-  let nod = 0, rot = 0, dy = 0, waveArm = 0;
+  let nod = 0, rot = 0, dy = 0, waveArm = 0, yawn = 0;
   gs.forEach((g) => {
     const t = (f - g.at) / g.dur;
     if (t < 0 || t > 1) return;
@@ -44,8 +44,14 @@ const gestureAt = (gs: Gesture[], f: number) => {
     if (g.kind === 'tilt') rot += 6 * env;
     if (g.kind === 'bounce') dy -= 26 * Math.abs(Math.sin(t * Math.PI * 2));
     if (g.kind === 'wave') waveArm += 22 * Math.sin(t * Math.PI * 6) * env;
+    // yawn: opens over the first quarter, holds wide with a little shake, closes over the last quarter
+    if (g.kind === 'yawn') {
+      const y = t < 0.25 ? ease(t / 0.25) : t > 0.75 ? ease((1 - t) / 0.25) : 1;
+      yawn = Math.max(yawn, y * (0.94 + 0.06 * Math.sin(t * Math.PI * 10)));
+      rot -= 4 * y;
+    }
   });
-  return {nod, rot, dy, waveArm};
+  return {nod, rot, dy, waveArm, yawn};
 };
 
 // mouth openness from a narration line's per-frame envelope (public/vo/<ep>/lines.json), only inside [from, to)
@@ -53,7 +59,7 @@ export const talkFrom = (f: number, start: number, mouth: number[], from = start
   f >= from && f < to ? mouth[f - start] ?? 0 : 0;
 
 // Full figure. (x, y) = feet. Scale 1 ≈ 720 px tall.
-export const RigFigure: React.FC<{look: Look; id: string; x: number; y: number; s: number; keys: Key[]; gestures?: Gesture[]; talk?: number; seed?: number}> = ({look, id, x, y, s, keys, gestures = [], talk = 0, seed = 0}) => {
+export const RigFigure: React.FC<{look: Look; id: string; x: number; y: number; s: number; keys: Key[]; gestures?: Gesture[]; talk?: number; seed?: number; lookAt?: [number, number]}> = ({look, id, x, y, s, keys, gestures = [], talk = 0, seed = 0, lookAt}) => {
   const f = useCurrentFrame();
   const {arms, e} = resolve(keys, f);
   const g = gestureAt(gestures, f);
@@ -61,13 +67,13 @@ export const RigFigure: React.FC<{look: Look; id: string; x: number; y: number; 
   const R = {...arms.R, upper: arms.R.upper + g.waveArm * 0.3, fore: arms.R.fore + g.waveArm};
   return (
     <g transform={`translate(${x} ${y + g.dy}) scale(${s} ${s * breathe}) rotate(${g.rot * 0.35} 0 -360)`}>
-      <Person look={look} idPrefix={id} expression={e} arms={{L: arms.L, R}} blink={blinkFor(f, seed)} nod={g.nod} talk={talk} />
+      <Person look={look} idPrefix={id} expression={e} arms={{L: arms.L, R}} blink={blinkFor(f, seed)} nod={g.nod} talk={talk} yawn={g.yawn} lookAt={lookAt} />
     </g>
   );
 };
 
 // Head in a round badge (pops in with a spring), for reactions. Same keyframes, faces only.
-export const RigBadge: React.FC<{look: Look; id: string; cx: number; cy: number; r: number; from: number; keys: Key[]; gestures?: Gesture[]; talk?: number; bg?: string; seed?: number}> = ({look, id, cx, cy, r, from, keys, gestures = [], talk = 0, bg = '#1b2045', seed = 0}) => {
+export const RigBadge: React.FC<{look: Look; id: string; cx: number; cy: number; r: number; from: number; keys: Key[]; gestures?: Gesture[]; talk?: number; bg?: string; seed?: number; lookAt?: [number, number]; glassesDrop?: number}> = ({look, id, cx, cy, r, from, keys, gestures = [], talk = 0, bg = '#1b2045', seed = 0, lookAt, glassesDrop = 0}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   if (f < from) return null;
@@ -81,7 +87,7 @@ export const RigBadge: React.FC<{look: Look; id: string; cx: number; cy: number;
       <clipPath id={id + 'c'}><circle cx={cx} cy={cy} r={r - 4} /></clipPath>
       <g clipPath={`url(#${id}c)`}>
         <g transform={`translate(${cx} ${cy + r * 0.12 + g.dy * k + g.nod * 30 * k}) rotate(${g.rot}) scale(${k}) translate(0 468)`}>
-          <Person look={look} idPrefix={id} expression={e} headOnly blink={blinkFor(f, seed)} talk={talk} />
+          <Person look={look} idPrefix={id} expression={e} headOnly blink={blinkFor(f, seed)} talk={talk} yawn={g.yawn} lookAt={lookAt} glassesDrop={glassesDrop} />
         </g>
       </g>
       <circle cx={cx} cy={cy} r={r} fill="none" stroke={INK} strokeWidth={10} />
