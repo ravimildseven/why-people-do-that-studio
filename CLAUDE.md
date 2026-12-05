@@ -59,8 +59,12 @@ decisions) and the episode's `episodes/<id>/SCRIPT.md` before changing anything.
   (Radvansky & Copeland 2006) with the trap (walking back doesn't help) and the caveat (McFadyen et al. 2021 didn't
   always find it); fix: say it out loud (production effect). No numbers on screen (12%→19% unverified).
   **All acting is the in-house code rig** via `src/kinetic/RigActor.tsx`: use it by default for new Shorts.
+- **S04 "Why some people apologize for everything"** (`S04-Apology`, 34.5 s, owner's episode #3, airs Dec 7): offense
+  threshold (Schumann & Ross 2010); fix = the threshold test (practical step, labelled not from the study). First
+  Short built to the owner's 7-beat brief: 1 s static thumbnail hold, headline docked at the top throughout, facts on
+  cards only. **Dev's voice is Kokoro `am_michael`** (keep it fixed).
 - **Mastering:** use two-pass `loudnorm` (linear) then `alimiter`; single-pass overshoots the true peak (see P01 SCRIPT).
-- **Open (owner):** review S01/S02 with clips; review S03. Tell us what computer they have (for route 2).
+- **Open (owner):** review S01/S02 with clips; review S03 and S04. Tell us what computer they have (for route 2).
 - **Format (owner-approved, Nov 26): POV + kinetic type with Mika as the face.** Big animated words (Inter Display,
   `src/kinetic/Design.tsx`) carry the story; graphics show the numbers; Mika appears only as close-ups and reaction
   badges (head only). One female narrator (Kokoro `af_heart`), music bed from `tools/music/bed.py`. The puppet-play
