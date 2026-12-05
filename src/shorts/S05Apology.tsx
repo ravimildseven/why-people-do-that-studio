@@ -5,16 +5,16 @@ import {INK} from '../kit/Person';
 import {MIKA, DEV, AAJI} from '../cast';
 import {clamp, Line, Tag, Stack, SourceLine} from '../kinetic/Kit';
 import {RigFigure, RigBadge, talkFrom} from '../kinetic/RigActor';
-import mikaLines from '../../public/vo/s04/lines.json';
-import devLines from '../../public/vo/s04-dev/lines.json';
+import mikaLines from '../../public/vo/s05/lines.json';
+import devLines from '../../public/vo/s05-dev/lines.json';
 
-// Short S04 (owner's episode #3): "Why some people apologize for everything" (episodes/s04-apology/SCRIPT.md).
+// Short S05 (owner's episode #3): "Why some people apologize for everything" (episodes/s05-apology/SCRIPT.md).
 // 7 beats: hook (1 s static thumbnail hold) → show it → name it → why → fix shown in a scene → evidence → warm closer.
 // Facts live on cards only; the narrator never explains them. All acting is the in-house rig.
 
 type Clip = {seconds: number; frames: number; mouth: number[]};
 const V = {...(mikaLines as Record<string, Clip>), ...(devLines as Record<string, Clip>)};
-const DIR: Record<string, string> = {D1: 's04-dev', D2: 's04-dev'};
+const DIR: Record<string, string> = {D1: 's05-dev', D2: 's05-dev'};
 
 // every spoken clip and its start frame
 const CUE: Record<string, number> = {
@@ -29,7 +29,7 @@ const CUE: Record<string, number> = {
 };
 const end = (id: string) => CUE[id] + V[id].frames;
 const SCENES = [0, 132, 240, 318, 420, 585, 770, 905];
-export const S04_DURATION = 1035;
+export const S05_DURATION = 1035;
 const HOLD = 30; // thumbnail hold: frames 0–29 are one still frame
 
 // ---------- small parts
@@ -353,7 +353,7 @@ const Closer: React.FC = () => {
       </svg>
       <Bubble x={430} y={640} w={400} from={CUE.D2} tail="right" size={60}>Oops, sorry!</Bubble>
       <Bubble x={70} y={760} w={380} from={CUE.M5} tail="left" size={60}>You’re fine!</Bubble>
-      {f === S04_DURATION - 1 && <AbsoluteFill style={{background: '#fffaf0'}} />}
+      {f === S05_DURATION - 1 && <AbsoluteFill style={{background: '#fffaf0'}} />}
     </AbsoluteFill>
   );
 };
@@ -375,14 +375,14 @@ const Frame: React.FC = () => {
   );
 };
 
-export const S04Apology: React.FC = () => {
+export const S05Apology: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill>
       {f < HOLD ? <Freeze frame={0}><Frame /></Freeze> : <Frame />}
-      <Audio src={staticFile('music/s04-bed.wav')} volume={0.15} />
+      <Audio src={staticFile('music/s05-bed.wav')} volume={0.15} />
       {Object.entries(CUE).map(([id, at]) => (
-        <Sequence key={id} from={at} layout="none"><Audio src={staticFile(`vo/${DIR[id] ?? 's04'}/${id}.wav`)} /></Sequence>
+        <Sequence key={id} from={at} layout="none"><Audio src={staticFile(`vo/${DIR[id] ?? 's05'}/${id}.wav`)} /></Sequence>
       ))}
       {SCENES.slice(1).map((s) => (
         <Sequence key={'c' + s} from={s - 3} layout="none"><Audio src={staticFile('sfx/swish.wav')} /></Sequence>

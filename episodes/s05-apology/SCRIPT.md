@@ -1,7 +1,7 @@
-# Short S04 (owner's episode #3): "Why some people apologize for everything"
+# Short S05 (owner's episode #3): "Why some people apologize for everything"
 
-**Airs:** Mon Dec 7, 2026, 8:00 PM CT. **Composition:** `S04-Apology` (1035 frames, 34.5 s). Repo id is S04 because S03
-is the doorway Short; the owner's brief numbers this one #3.
+**Airs:** Mon Dec 7, 2026, 8:00 PM CT. **Composition:** `S05-Apology` (1035 frames, 34.5 s). Repo id is S05 (S03 = doorway, S04 = yawns, built in
+another session); the owner's brief numbers this one #3.
 **Format:** 7 beats, POV + kinetic type, all acting with the in-house rig (`src/kinetic/RigActor.tsx`). The big hook
 headline stays docked at the top for the whole video. Facts live on cards; the narrator never explains them.
 **Thumbnail:** frames 0–29 are one static frame (Mika saying "Sorry!" to a chair, headline, stakes chip). Measured:
