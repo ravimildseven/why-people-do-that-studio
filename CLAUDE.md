@@ -60,6 +60,11 @@ decisions) and the episode's `episodes/<id>/SCRIPT.md` before changing anything.
   Government Water); yearly "≈ 5,000 L" is labelled our maths. Brief's Jasco figures not used (unverifiable,
   inconsistent). 1 s static thumbnail hold, rig-only acting, sets in `src/parable/Bath.tsx`. No music yet ('The
   Trapezist' file not in repo; the P01 Pizzicato bed drew a claim, never reuse it).
+- **P03 "The Rice Left Out"** (`P03-RiceLeftOut`, 64.8 s, Dec 10, target Dec 11): parable #3 (P01 and P02 both hit
+  1.4K). Dev's overnight rice vs Aaji's spread-thin-and-fridge habit. Cards: bacteria double in as little as 20 min
+  (USDA FSIS), reheating won't destroy the B. cereus vomiting toxin (FDA, FSANZ), 2 hours into the fridge (USDA FSIS).
+  Brief's 6–12 h symptom window not used. Props in `src/parable/Rice.tsx`; shared parable pieces now in
+  `src/parable/ParableKit.tsx`. Series sign-off: "…right. Again."
 - **S03 "Why you forget why you walked into the room"** (`S03-Doorway`, 40.4 s, Dec 1): doorway effect as a lab finding
   (Radvansky & Copeland 2006) with the trap (walking back doesn't help) and the caveat (McFadyen et al. 2021 didn't
   always find it); fix: say it out loud (production effect). No numbers on screen (12%→19% unverified).
@@ -73,7 +78,7 @@ decisions) and the episode's `episodes/<id>/SCRIPT.md` before changing anything.
   Short built to the owner's 7-beat brief: 1 s static thumbnail hold, headline docked at the top throughout, facts on
   cards only. **Dev's voice is Kokoro `am_michael`** (keep it fixed).
 - **Mastering:** use two-pass `loudnorm` (linear) then `alimiter`; single-pass overshoots the true peak (see P01 SCRIPT).
-- **Open (owner):** review S01/S02 with clips; review S03, S04, S05 and P02 (+ the Trapezist file). Tell us what computer they have (for route 2).
+- **Open (owner):** review S01/S02 with clips; review S03, S04, S05, P02 and P03 (+ the Trapezist file). Tell us what computer they have (for route 2).
 - **Format (owner-approved, Nov 26): POV + kinetic type with Mika as the face.** Big animated words (Inter Display,
   `src/kinetic/Design.tsx`) carry the story; graphics show the numbers; Mika appears only as close-ups and reaction
   badges (head only). One female narrator (Kokoro `af_heart`), music bed from `tools/music/bed.py`. The puppet-play

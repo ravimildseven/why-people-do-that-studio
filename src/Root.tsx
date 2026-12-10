@@ -13,6 +13,7 @@ import {ClipFrames, CLIP_FRAMES} from './library/ClipFrames';
 import {StyleP01} from './parable/StyleP01';
 import {P01HalfJar, P01_DURATION} from './parable/P01HalfJar';
 import {P02ShowerBucket, P02_DURATION} from './parable/P02ShowerBucket';
+import {P03RiceLeftOut, P03_DURATION} from './parable/P03RiceLeftOut';
 import {useChannelFonts} from './kit/Overlays';
 
 const WithFonts: React.FC<{C: React.FC}> = ({C}) => {
@@ -31,12 +32,14 @@ const S05 = () => <WithFonts C={S05Apology} />;
 const P01Style = () => <WithFonts C={StyleP01} />;
 const P01 = () => <WithFonts C={P01HalfJar} />;
 const P02 = () => <WithFonts C={P02ShowerBucket} />;
+const P03 = () => <WithFonts C={P03RiceLeftOut} />;
 
 export const Root: React.FC = () => (
   <>
     <Composition id="S04-Yawns" component={S04} durationInFrames={S04_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="S05-Apology" component={S05} durationInFrames={S05_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="S03-Doorway" component={S03} durationInFrames={S03_DURATION} fps={30} width={1080} height={1920} />
+    <Composition id="P03-RiceLeftOut" component={P03} durationInFrames={P03_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="P02-ShowerBucket" component={P02} durationInFrames={P02_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="P01-HalfJar" component={P01} durationInFrames={P01_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="P01-Style" component={P01Style} durationInFrames={4} fps={30} width={1080} height={1920} />
