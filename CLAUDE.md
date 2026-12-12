@@ -87,4 +87,11 @@ decisions) and the episode's `episodes/<id>/SCRIPT.md` before changing anything.
   use (fix card, also sourced). The hook is the most striking moment, shown first, with the headline on screen from frame 0.
 - **Pacing rule (from dissect, Nov 26):** cut every ~2–5 s, calm 5 s opening, at least one cutaway insert, a twist
   in the last seconds, loop back to the opening. Keep the channel's content: everyday behaviour + one verified fact.
+- **3D look test (Dec 12)** (`T3D-KitchenTest`, 6 s, `src/three/KitchenTest3D.tsx`): after the owner compared our parables
+  with a GeniusPlot reference (low-poly 3D world + 2D characters, demonstrations, numbers drawn onto objects). Low-poly
+  kitchen in three.js via `@remotion/three`, toon shading + inverted-hull ink outlines, sunset → night light, lamp, steam,
+  dust; Aaji stays the SVG rig, sandwiched between a BACK and a FRONT 3D layer that share one camera (each layer draws
+  the other's meshes as invisible shadow casters); a "2 h" ring pinned to the tray by projecting a 3D point. Render with
+  `--gl=swangle --concurrency=1 --timeout=180000` (software WebGL; concurrency 2+ is slower and times out). Speed ≈ 2.7 s
+  per frame at 1024 shadow map, no MSAA: a fully 3D 65 s Short is ~1.5 h. Not approved as a format yet.
 - **Open (code):** music bed; more sets (kitchen, doorway/hallway, office); side view and walk cycle; long-form template.
