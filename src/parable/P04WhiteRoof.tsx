@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Freeze, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Freeze, Sequence, getInputProps, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {AAJI, DEV, NEIGHBOUR_A, NEIGHBOUR_B} from '../cast';
 import {INK, Look} from '../kit/Person';
 import {RigFigure, Key, Gesture} from '../kinetic/RigActor';
@@ -370,9 +370,12 @@ const Frame: React.FC = () => {
 
 export const P04WhiteRoof: React.FC = () => {
   const f = useCurrentFrame();
+  // --props='{"audioOnly":true}' skips the 3D picture so the sound track renders in seconds
+  // (3D frames take ~5 s each; long renders are done in chunks and muxed with this track).
+  const audioOnly = Boolean((getInputProps() as {audioOnly?: boolean}).audioOnly);
   return (
     <AbsoluteFill>
-      {f < HOLD ? <Freeze frame={0}><Frame /></Freeze> : <Frame />}
+      {audioOnly ? null : f < HOLD ? <Freeze frame={0}><Frame /></Freeze> : <Frame />}
       {MUSIC && <Audio src={staticFile(MUSIC)} volume={0.12} />}
       {IDS.map((id) => (
         <Sequence key={id} from={START[id]} layout="none"><Audio src={staticFile(`vo/${DEV_LINES.includes(id) ? 'p04-dev' : 'p04'}/${id}.wav`)} /></Sequence>
