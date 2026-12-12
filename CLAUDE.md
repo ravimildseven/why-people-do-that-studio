@@ -97,5 +97,5 @@ decisions) and the episode's `episodes/<id>/SCRIPT.md` before changing anything.
   dust; Aaji stays the SVG rig, sandwiched between a BACK and a FRONT 3D layer that share one camera (each layer draws
   the other's meshes as invisible shadow casters); a "2 h" ring pinned to the tray by projecting a 3D point. Render with
   `--gl=swangle --concurrency=1 --timeout=180000` (software WebGL; concurrency 2+ is slower and times out). Speed ≈ 2.7 s
-  per frame at 1024 shadow map, no MSAA: a fully 3D 65 s Short is ~1.5 h. Not approved as a format yet.
+  per frame at 1024 shadow map, no MSAA: a fully 3D 65 s Short is ~1.5–2 h. Owner approved 3D for P04 (Dec 12).
 - **Open (code):** music bed; more sets (kitchen, doorway/hallway, office); side view and walk cycle; long-form template.
