@@ -1,0 +1,12 @@
+# P05 hero props (metres, Z-up). Jars: glass shell + oil body as separate parts so colours stay separate.
+def jarglass(x=0) = revolve([(0,0),(0.105,0),(0.11,0.02),(0.11,0.30),(0.095,0.32),(0.07,0.33),(0.07,0.35),(0,0.35)],segs=32) | shell(0.006, open_top=true) | mat("glass", color=(0.85,0.93,0.95), alpha=0.35, roughness=0.05) | move(x,0,0)
+def oil(x=0, r=0.95, g=0.71, b=0.17, h=0.27) = cyl(0.102, h) | align_z0(0.008) | move(x,0,0) | mat("oil", color=(r,g,b), roughness=0.2)
+jar_fresh = jarglass(-0.17)
+oil_fresh = oil(-0.17, 0.96, 0.72, 0.16)
+lid_fresh = cyl(0.078, 0.04) | align_z0(0.33) | move(-0.17,0,0) | bevel(top_rim, 0.008) | mat("lid", color=(0.72,0.75,0.77), metallic=0.8, roughness=0.3)
+jar_dark = jarglass(0.17)
+oil_dark = oil(0.17, 0.29, 0.16, 0.06)
+lid_dark = cyl(0.078, 0.04) | align_z0(0.33) | move(0.17,0,0) | bevel(top_rim, 0.008) | mat("lid", color=(0.72,0.75,0.77), metallic=0.8, roughness=0.3)
+kadai = revolve([(0,0),(0.09,0),(0.18,0.04),(0.24,0.11),(0.255,0.15),(0,0.15)],segs=48) | shell(0.008, open_top=true) | move(0.75,0,0) | mat("iron", color=(0.2,0.19,0.18), roughness=0.6)
+kadai_oil = cyl(0.22, 0.01) | align_z0(0.105) | move(0.75,0,0) | mat("oil", color=(0.96,0.72,0.16), roughness=0.2)
+ladle = tube([(0.75,0.05,0.12),(0.85,0.12,0.25),(0.98,0.2,0.4)], r=0.012) | mat("steel", color=(0.75,0.77,0.79), metallic=0.8)
