@@ -98,4 +98,10 @@ decisions) and the episode's `episodes/<id>/SCRIPT.md` before changing anything.
   the other's meshes as invisible shadow casters); a "2 h" ring pinned to the tray by projecting a 3D point. Render with
   `--gl=swangle --concurrency=1 --timeout=180000` (software WebGL; concurrency 2+ is slower and times out). Speed ≈ 2.7 s
   per frame at 1024 shadow map, no MSAA: a fully 3D 65 s Short is ~1.5–2 h. Owner approved 3D for P04 (Dec 12). **P04 measured 4.9 s/frame (≈2.6 h)**, past the 2 h background-task limit: render 3D Shorts in chunks (`--frames=a-b --muted`, each < 2 h), render the sound once with `--codec=wav --props='{"audioOnly":true}'` (P04 has the switch; 91 s), then join and master. Remotion's mp4s are full range (yuvj420p, bt470bg): keep that tagging when joining.
+- **P05 "The Oil Aaji Throws Away"** (`P05-ReusedOil`, 61.9 s, Dec 14, slot Dec 18): parable #5 (reused frying oil), first on the
+  Sculta-modelled kitchen (`public/kitchen-test/kitchen.glb`, loaded by `src/three/GlbModel.tsx` with per-part overrides for
+  oil colour/level, jar and kadai moves). Cards (exact owner wording): aldehydes rise with every reuse (Moumtaz et al., Sci Rep
+  2019), reuse max 3 times, ideally once (FSSAI RUCO guidance). Hook variants A (both behind the counter; jars in a FRONT
+  3D layer) and B (`P05-ReusedOil-HookB`, jars + hands). **Waiting on the owner's verdict on the stills; full render not
+  started.** Brief file and The Trapezist not in the repo. `tools/frames.mjs` renders several frames from one bundle.
 - **Open (code):** music bed; more sets (kitchen, doorway/hallway, office); side view and walk cycle; long-form template.

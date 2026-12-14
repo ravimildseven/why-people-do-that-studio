@@ -79,8 +79,15 @@ strainer = revolve([(0.08, 0), (0.09, 0), (0.09, 0.035), (0.08, 0.035), (0.08, 0
 strainer_mesh = cyl(0.082, 0.004, segs=20, z0=TOP + 0.012) | move(-0.82, CF + 0.17, 0) | color(0.55, 0.58, 0.6)
 strainer_handle = box(0.2, 0.02, 0.012) | move(-1.0, CF + 0.2, 0) | align_z0(TOP + 0.02) | rot(0, 0, -12) | color(0.76, 0.78, 0.8)
 steel_bowl = revolve([(0, 0), (0.05, 0), (0.085, 0.06), (0, 0.06)], segs=20) | shell(0.005, open_top=true) | move(-0.78, Y1 - 0.17, TOP) | color(0.8, 0.82, 0.84)
-cloth = box(0.3, 0.22, 0.04) | move(-1.2, Y1 - 0.32, 0) | align_z0(TOP) | bevel(all, 0.01) | color(0.52, 0.29, 0.45)
-cloth_stripe = box(0.3, 0.035, 0.042) | move(-1.2, Y1 - 0.38, 0) | align_z0(TOP) | color(0.86, 0.66, 0.2)
+cloth = box(0.26, 0.2, 0.035) | move(-1.15, 0.05, 0) | align_z0(0.47) | bevel(all, 0.01) | color(0.52, 0.29, 0.45)
+cloth_stripe = box(0.26, 0.03, 0.037) | move(-1.15, 0.0, 0) | align_z0(0.47) | color(0.86, 0.66, 0.2)
+
+# P05: the used-oil tin (Aaji's "let it go" tin, collected for recycling) with a funnel, at the counter's left end
+TX = -1.16
+TY = Y1 - 0.3
+oil_tin = cyl(0.1, 0.22, segs=20, z0=TOP) | move(TX, TY, 0) | bevel(top_rim, 0.01) | color(0.72, 0.75, 0.77)
+oil_tin_band = cyl(0.102, 0.03, segs=20, z0=TOP + 0.08) | move(TX, TY, 0) | color(0.25, 0.55, 0.53)
+oil_funnel = revolve([(0.02, 0), (0.03, 0), (0.03, 0.05), (0.1, 0.13), (0.09, 0.13), (0.02, 0.06), (0.02, 0)], segs=20) | move(TX, TY, TOP + 0.2) | color(0.17, 0.17, 0.19)
 plate = cyl(0.13, 0.014, segs=24, z0=TOP) | move(0.1, Y1 - 0.2, 0) | bevel(top_rim, 0.005) | color(0.8, 0.82, 0.84)
 pakoras = [sphere(0.036, segs=8, rings=5) | scale(1, 1, 0.6) | move(0.1 + dx, Y1 - 0.2 + dy, TOP + 0.03 + dz) for (dx, dy, dz) in [(0, 0, 0.02), (0.06, 0.03, 0), (-0.06, 0.02, 0), (0.03, -0.06, 0), (-0.04, -0.05, 0), (0.07, -0.03, 0), (-0.07, 0.06, 0)]] | color(0.8, 0.52, 0.17)
 
