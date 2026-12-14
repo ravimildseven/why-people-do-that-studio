@@ -102,6 +102,8 @@ decisions) and the episode's `episodes/<id>/SCRIPT.md` before changing anything.
   Sculta-modelled kitchen (`public/kitchen-test/kitchen.glb`, loaded by `src/three/GlbModel.tsx` with per-part overrides for
   oil colour/level, jar and kadai moves). Cards (exact owner wording): aldehydes rise with every reuse (Moumtaz et al., Sci Rep
   2019), reuse max 3 times, ideally once (FSSAI RUCO guidance). Hook variants A (both behind the counter; jars in a FRONT
-  3D layer) and B (`P05-ReusedOil-HookB`, jars + hands). **Waiting on the owner's verdict on the stills; full render not
-  started.** Brief file and The Trapezist not in the repo. `tools/frames.mjs` renders several frames from one bundle.
+  3D layer) and B (`P05-ReusedOil-HookB`, jars + hands). Owner picked hook A (Dec 14); **rendered and mastered** (1856 f,
+  -14.2 LUFS, TP -2.6). Three `--frames` chunks run **in parallel** (one process each) render ~3× faster than one (≈45 f/min
+  combined, ~45 min total). Brief file and The Trapezist not in the repo (no music yet). `tools/frames.mjs` renders several
+  frames from one bundle.
 - **Open (code):** music bed; more sets (kitchen, doorway/hallway, office); side view and walk cycle; long-form template.
