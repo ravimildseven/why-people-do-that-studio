@@ -110,5 +110,6 @@ decisions) and the episode's `episodes/<id>/SCRIPT.md` before changing anything.
   **mid-action** (peel half done, Dev mid-shrug) with the characters speaking first. Laundry corner in `src/three/Laundry.tsx` (kit
   solids, `cut` shows the inside); lint sheet/screen/fluff in `src/parable/Lint.tsx`. New: `reach()` solves an arm so a hand
   lands on a screen point, `Grip` draws the fist over a prop. **Aaji's voice: `tools/tts/aaji.py`** (Kokoro `bf_emma` pitched to
-  0.93; keep it fixed). CPSC card figures confirmed only through secondary pages (cpsc.gov is blocked here). No music yet.
+  0.93; keep it fixed). CPSC card figures confirmed only through secondary pages (cpsc.gov is blocked here). No music yet. **Rendered and
+  mastered** (1813 f, -14.3 LUFS, TP -2.4); four parallel `--frames` chunks took ~44 min.
 - **Open (code):** music bed; more sets (kitchen, doorway/hallway, office); side view and walk cycle; long-form template.
