@@ -78,7 +78,7 @@ decisions) and the episode's `episodes/<id>/SCRIPT.md` before changing anything.
   Short built to the owner's 7-beat brief: 1 s static thumbnail hold, headline docked at the top throughout, facts on
   cards only. **Dev's voice is Kokoro `am_michael`** (keep it fixed).
 - **Mastering:** use two-pass `loudnorm` (linear) then `alimiter`; single-pass overshoots the true peak (see P01 SCRIPT).
-- **Open (owner):** review S01/S02 with clips; review S03, S04, S05, P02, P03 and P04 (+ the Trapezist file). Tell us what computer they have (for route 2).
+- **Open (owner):** review S01/S02 with clips; review S03, S04, S05, P02, P03, P04 and P06 (+ the Trapezist file). Tell us what computer they have (for route 2).
 - **Format (owner-approved, Nov 26): POV + kinetic type with Mika as the face.** Big animated words (Inter Display,
   `src/kinetic/Design.tsx`) carry the story; graphics show the numbers; Mika appears only as close-ups and reaction
   badges (head only). One female narrator (Kokoro `af_heart`), music bed from `tools/music/bed.py`. The puppet-play
@@ -106,4 +106,9 @@ decisions) and the episode's `episodes/<id>/SCRIPT.md` before changing anything.
   -14.2 LUFS, TP -2.6). Three `--frames` chunks run **in parallel** (one process each) render ~3× faster than one (≈45 f/min
   combined, ~45 min total). Brief file and The Trapezist not in the repo (no music yet). `tools/frames.mjs` renders several
   frames from one bundle.
+- **P06 "She Peels Her Dryer After Every Load"** (`P06-DryerLint`, 60.4 s, Dec 21, slot Dec 21): parable #6 (dryer lint). Opens
+  **mid-action** (peel half done, Dev mid-shrug) with the characters speaking first. Laundry corner in `src/three/Laundry.tsx` (kit
+  solids, `cut` shows the inside); lint sheet/screen/fluff in `src/parable/Lint.tsx`. New: `reach()` solves an arm so a hand
+  lands on a screen point, `Grip` draws the fist over a prop. **Aaji's voice: `tools/tts/aaji.py`** (Kokoro `bf_emma` pitched to
+  0.93; keep it fixed). CPSC card figures confirmed only through secondary pages (cpsc.gov is blocked here). No music yet.
 - **Open (code):** music bed; more sets (kitchen, doorway/hallway, office); side view and walk cycle; long-form template.

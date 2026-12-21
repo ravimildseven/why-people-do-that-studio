@@ -65,7 +65,7 @@ const ph = (id: N, phrase: string) => {
 const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
 const ramp = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {...clamp, easing: ease});
 const talk = (f: number, id: N) => (f >= START[id] && f < END(id) ? LINES[id].mouth[f - START[id]] ?? 0 : 0);
-const rnd = (i: number) => {
+export const rnd = (i: number) => {
   const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
   return x - Math.floor(x);
 };
@@ -130,7 +130,7 @@ const W0: W = {a: {color: OIL.fresh, fill: 0.85}, d: {color: OIL.r5, fill: 0.85}
 // ---------------------------------------------------------------- light
 const DAYK: Lights = {sky: '#fff0d6', ground: '#c98a5c', hemi: 1.2, sun: '#ffe0ad', sunI: 1.75, sunPos: [3.2, 6, 5], fog: '#f2dcb8', fogNear: 80, fogFar: 160, bg: '#f2dcb8', shadowSize: 4};
 const EVENING: Lights = {sky: '#ffd9b0', ground: '#9c5f45', hemi: 1.0, sun: '#ffb070', sunI: 1.5, sunPos: [4.5, 3.2, 4], fog: '#e9b48a', fogNear: 80, fogFar: 160, bg: '#e7b088', shadowSize: 4};
-const mixL = (a: Lights, b: Lights, k: number): Lights => ({
+export const mixL = (a: Lights, b: Lights, k: number): Lights => ({
   ...b,
   sky: lerpC(a.sky, b.sky, k), ground: lerpC(a.ground, b.ground, k), hemi: a.hemi + (b.hemi - a.hemi) * k,
   sun: lerpC(a.sun, b.sun, k), sunI: a.sunI + (b.sunI - a.sunI) * k, fog: lerpC(a.fog, b.fog, k), bg: lerpC(a.bg, b.bg, k),
@@ -138,9 +138,9 @@ const mixL = (a: Lights, b: Lights, k: number): Lights => ({
 });
 
 // ---------------------------------------------------------------- cast
-type Char = {look: Look; id: string; at: V3; h?: number; keys: Key[]; g?: Gesture[]; talk?: number; seed?: number; lookAt?: [number, number]};
+export type Char = {look: Look; id: string; at: V3; h?: number; keys: Key[]; g?: Gesture[]; talk?: number; seed?: number; lookAt?: [number, number]};
 const k1 = (pose: Key['pose'], e: Key['e']): Key[] => [{at: 0, pose, e}];
-const CharFig: React.FC<{ch: Char; c: Cam}> = ({ch, c}) => {
+export const CharFig: React.FC<{ch: Char; c: Cam}> = ({ch, c}) => {
   const p = project(ch.at, c);
   if (!p.ok) return null;
   const s = pxHeight(ch.at, ch.h ?? 1.9, c) / 720;
@@ -151,7 +151,7 @@ const REACH_R: Key['arms'] = {L: {upper: 12, fore: 6, hand: 'open'}, R: {upper: 
 const CLUTCH_L: Key['arms'] = {L: {upper: 80, fore: 64, hand: 'fist'}, R: {upper: 30, fore: 128, hand: 'fist'}};
 
 // ---------------------------------------------------------------- 2D overlays pinned to 3D
-const pxPerM = (p: V3, c: Cam) => pxHeight(p, 1, c);
+export const pxPerM = (p: V3, c: Cam) => pxHeight(p, 1, c);
 // pour stream: tapered ribbon from a lip to a target, with moving flow lines
 const Stream: React.FC<{c: Cam; a: V3; b: V3; color: string; f: number; k?: number}> = ({c, a, b, color, f, k = 1}) => {
   if (k <= 0) return null;
@@ -168,7 +168,7 @@ const Stream: React.FC<{c: Cam; a: V3; b: V3; color: string; f: number; k?: numb
   );
 };
 // sleeve + hand entering from the frame edge, ending at a 3D point (holding a handle)
-const Sleeve: React.FC<{c: Cam; at: V3; from: [number, number]; look: Look; w?: number}> = ({c, at, from, look, w = 0.1}) => {
+export const Sleeve: React.FC<{c: Cam; at: V3; from: [number, number]; look: Look; w?: number}> = ({c, at, from, look, w = 0.1}) => {
   const H = project(at, c);
   const px = pxPerM(at, c) * w;
   const dx = H.x - from[0], dy = H.y - from[1];
@@ -312,7 +312,7 @@ const Card: React.FC<{c: Cam; at: V3; from: number; f: number; lines: string[]; 
     </g>
   );
 };
-function Sparkles({c, f, pts, s = 1}: {c: Cam; f: number; pts: V3[]; s?: number}) {
+export function Sparkles({c, f, pts, s = 1}: {c: Cam; f: number; pts: V3[]; s?: number}) {
   return (
     <g>
       {pts.map((pt, i) => {
@@ -342,7 +342,7 @@ type Shot = {
   fx?: (f: number, c: Cam, k: number, w: W) => React.ReactNode;
 };
 // camera on a sphere around a target: yaw 0 = straight from the front (+z), + = from the right; pitch + = from above
-const orbit = (t: V3, dist: number, yaw: number, pitch: number, fov = 40): Cam => {
+export const orbit = (t: V3, dist: number, yaw: number, pitch: number, fov = 40): Cam => {
   const y = (yaw * Math.PI) / 180, p = (pitch * Math.PI) / 180;
   return cam([t[0] + dist * Math.sin(y) * Math.cos(p), t[1] + dist * Math.sin(p), t[2] + dist * Math.cos(y) * Math.cos(p)], t, fov);
 };
