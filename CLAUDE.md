@@ -78,7 +78,7 @@ decisions) and the episode's `episodes/<id>/SCRIPT.md` before changing anything.
   Short built to the owner's 7-beat brief: 1 s static thumbnail hold, headline docked at the top throughout, facts on
   cards only. **Dev's voice is Kokoro `am_michael`** (keep it fixed).
 - **Mastering:** use two-pass `loudnorm` (linear) then `alimiter`; single-pass overshoots the true peak (see P01 SCRIPT).
-- **Open (owner):** review S01/S02 with clips; review S03, S04, S05, P02, P03, P04 and P06 (+ the Trapezist file). Tell us what computer they have (for route 2).
+- **Open (owner):** review S01/S02 with clips; review S03, S04, S05, P02, P03, P04, P06 and P08 (+ the Trapezist file). Tell us what computer they have (for route 2).
 - **Format (owner-approved, Nov 26): POV + kinetic type with Mika as the face.** Big animated words (Inter Display,
   `src/kinetic/Design.tsx`) carry the story; graphics show the numbers; Mika appears only as close-ups and reaction
   badges (head only). One female narrator (Kokoro `af_heart`), music bed from `tools/music/bed.py`. The puppet-play
@@ -112,4 +112,10 @@ decisions) and the episode's `episodes/<id>/SCRIPT.md` before changing anything.
   lands on a screen point, `Grip` draws the fist over a prop. **Aaji's voice: `tools/tts/aaji.py`** (Kokoro `bf_emma` pitched to
   0.93; keep it fixed). CPSC card figures confirmed only through secondary pages (cpsc.gov is blocked here). No music yet. **Rendered and
   mastered** (1813 f, -14.3 LUFS, TP -2.4); four parallel `--frames` chunks took ~44 min.
+- **P08 "He Threw a Gift Card in a Drawer"** (`P08-GiftCards`, 61.0 s, Dec 24): parable #7 (unused gift cards), P06 format. Poster:
+  Aaji catches Dev's wrist, the card already falling. Hall, wall of drawers and cafe in `src/three/Drawer.tsx`; cards, phone, wallet,
+  calendar and countdown clock in `src/parable/GiftCard.tsx` (`Card3` pins a flat card into the 3D room). New rig expression `stern`.
+  Figures read as search extracts only: $244 is per person, $27B is Bankrate's projection, the 5-year rule exempts promotional
+  cards. No music yet. **Rendered and mastered** (1831 f, -14.3 LUFS, TP -2.4). Four chunks took ~25 min from **one prebuilt
+  bundle** (`npx remotion bundle`, then render from that folder; bundling in parallel can clash on the webpack cache).
 - **Open (code):** music bed; more sets (kitchen, doorway/hallway, office); side view and walk cycle; long-form template.

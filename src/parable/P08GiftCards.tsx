@@ -106,6 +106,8 @@ const HOOK = orbit([0.07, 1.42, -0.5], 3.0, 0, 9, 52);
 const HOOK2 = orbit([0.06, 1.43, -0.5], 2.88, 0, 9, 52);
 const TWO: [Cam, Cam] = [orbit([0.06, 1.47, -0.5], 2.84, 3, 7, 50), orbit([0.05, 1.48, -0.5], 2.72, 1, 7, 50)];
 const SOLO: [Cam, Cam] = [orbit([0.08, 1.46, -0.5], 2.75, -4, 6, 48), orbit([0.08, 1.46, -0.5], 2.6, -2, 6, 48)];
+// the shrug, aimed a little higher so the hair stays clear of the headline
+const SHRUG: [Cam, Cam] = [orbit([0.08, 1.53, -0.5], 2.78, -4, 6, 48), orbit([0.08, 1.54, -0.5], 2.66, -2, 6, 48)];
 const DESK: [Cam, Cam] = [orbit([0, 1.1, -0.7], 1.9, 0, 32, 40), orbit([0, 1.1, -0.7], 1.78, 0, 32, 40)];
 const hall = (o: {open?: number; old?: boolean; red?: boolean} = {}) => <Hall open={o.open} oldCards={o.old !== false} red={o.red} />;
 
@@ -188,7 +190,7 @@ const SHOTS: Shot[] = [
   },
   // Dev shrugs it off
   {
-    from: START.N02 - 6, cam: SOLO, world: () => hall({red: true}),
+    from: START.N02 - 6, cam: SHRUG, world: () => hall({red: true}),
     chars: (f) => [{look: DEV, id: 'd', at: [0.08, UP, -1.0], keys: [{at: 0, pose: 'rest', e: 'sideEye'}, {at: START.N02 + 2, pose: 'rest', e: 'sideEye'}, {at: START.N02 + 12, pose: 'shrug', e: 'sideEye'}], talk: talk(f, 'N02'), g: [{kind: 'tilt', at: ph('N02', "I'll use") - 2, dur: 34}], seed: 5, lookAt: [-0.4, 0]}],
   },
   // into the drawer, and a push
