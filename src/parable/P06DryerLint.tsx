@@ -76,11 +76,11 @@ const EVE: Lights = {sky: '#ffe0bd', ground: '#a06b4c', hemi: 1.1, sun: '#ffc07a
 
 // ---------------------------------------------------------------- cast: arms solved so a hand lands on a screen point
 const UPPER = 88, FORE = 92; // 78 to the wrist + 14 to the middle of the fist
-const rigAt = (at: V3, c: Cam) => {
+export const rigAt = (at: V3, c: Cam) => {
   const p = project(at, c);
   return {x: p.x, y: p.y, s: pxHeight(at, 1.9, c) / 720};
 };
-const reach = (look: Look, at: V3, c: Cam, side: -1 | 1, to: P2, bend: -1 | 1 = 1): NonNullable<Key['arms']>['L'] => {
+export const reach = (look: Look, at: V3, c: Cam, side: -1 | 1, to: P2, bend: -1 | 1 = 1): NonNullable<Key['arms']>['L'] => {
   const r = rigAt(at, c);
   const dx = side * ((to[0] - r.x) / r.s) - 76 * (look.bodyW ?? 1), dy = (to[1] - r.y) / r.s + 318;
   const d = Math.min(UPPER + FORE - 1, Math.max(24, Math.hypot(dx, dy)));
@@ -91,7 +91,7 @@ const reach = (look: Look, at: V3, c: Cam, side: -1 | 1, to: P2, bend: -1 | 1 = 
   const fo = Math.atan2(Math.sin(base) * d - ex, Math.cos(base) * d - ey);
   return {upper: (up * 180) / Math.PI, fore: (fo * 180) / Math.PI, hand: 'fist'};
 };
-const Grip: React.FC<{at: P2; u: number; look: Look; rot?: number}> = ({at, u, look, rot = 0}) => (
+export const Grip: React.FC<{at: P2; u: number; look: Look; rot?: number}> = ({at, u, look, rot = 0}) => (
   <g transform={`translate(${at[0]} ${at[1]}) rotate(${rot}) scale(${u})`} stroke={INK} strokeLinecap="round">
     <ellipse cx={0} cy={0} rx={25} ry={21} fill={look.skin} strokeWidth={6} />
     {[-8, 1, 10].map((x) => <path key={x} d={`M ${x} 5 L ${x - 1} 17`} fill="none" stroke={look.skinShade} strokeWidth={4} />)}
@@ -235,7 +235,7 @@ const LoadChip: React.FC<{n: number; k: number}> = ({n, k}) => (
 
 // ---------------------------------------------------------------- fact card (exact owner wording, sentence case)
 type Bit = string | {hi: string};
-const FactCard: React.FC<{c: Cam; at: V3; f: number; from: number; rows: Bit[][]; source: string; y: number; size?: number}> = ({c, at, f, from, rows, source, y, size = 68}) => {
+export const FactCard: React.FC<{c: Cam; at: V3; f: number; from: number; rows: Bit[][]; source: string; y: number; size?: number}> = ({c, at, f, from, rows, source, y, size = 68}) => {
   if (f < from) return null;
   const k = Math.min(1, (f - from) / 8);
   const pop = 0.6 + 0.4 * (1 - (1 - k) ** 3) + 0.05 * Math.sin(Math.min(1, (f - from) / 12) * Math.PI);
@@ -297,8 +297,8 @@ const peelFx = (f: number, c: Cam, p: number, who: Look, id: string) => {
 const HOOK_P = (f: number) => 0.56 + 0.24 * ramp(f, HOLD - 1, START.N02 + 10);
 
 // someone holds a sheet up by two corners
-const holdPts = (c: Cam, at: V3, w: number, y: number): [P2, P2] => [P([at[0] - w / 2, y, -0.5], c), P([at[0] + w / 2, y, -0.5], c)];
-const holdChar = (look: Look, id: string, at: V3, c: Cam, h: [P2, P2], e: Key['e'], tk = 0, g?: Gesture[], lookAt?: [number, number]): Char => ({
+export const holdPts = (c: Cam, at: V3, w: number, y: number): [P2, P2] => [P([at[0] - w / 2, y, -0.5], c), P([at[0] + w / 2, y, -0.5], c)];
+export const holdChar = (look: Look, id: string, at: V3, c: Cam, h: [P2, P2], e: Key['e'], tk = 0, g?: Gesture[], lookAt?: [number, number]): Char => ({
   look, id, at, keys: [{at: 0, pose: 'rest', e, arms: {L: reach(look, at, c, -1, h[0], 1), R: reach(look, at, c, 1, h[1], 1)}}], talk: tk, g, seed: 1, lookAt,
 });
 const HOLD_CAM: [Cam, Cam] = [orbit([0.06, 1.49, -0.5], 2.8, 3, 4, 50), orbit([0.05, 1.5, -0.5], 2.7, 1, 4, 50)];
@@ -334,7 +334,7 @@ const insertPeel = (from: number, a: number, b: number, look: Look, id: string, 
   },
 });
 // sleeve + hand in screen space
-const Arm: React.FC<{to: P2; from: P2; look: Look; w: number}> = ({to, from, look, w}) => {
+export const Arm: React.FC<{to: P2; from: P2; look: Look; w: number}> = ({to, from, look, w}) => {
   const L = Math.hypot(to[0] - from[0], to[1] - from[1]), ux = (to[0] - from[0]) / L, uy = (to[1] - from[1]) / L;
   const cx = to[0] - ux * w * 0.55, cy = to[1] - uy * w * 0.55;
   return (

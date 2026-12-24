@@ -41,7 +41,7 @@ export type Look = {
   lidBase?: number; // resting eyelid (gentle/older faces)
 };
 
-export type Expression = 'neutral' | 'curious' | 'tired' | 'sideEye' | 'guilty' | 'shocked' | 'happy' | 'scrollZombie';
+export type Expression = 'neutral' | 'curious' | 'tired' | 'sideEye' | 'guilty' | 'shocked' | 'happy' | 'scrollZombie' | 'stern';
 export type Pose = 'rest' | 'phone' | 'shrug' | 'think' | 'wave' | 'stretch' | 'point';
 
 type Face = {
@@ -65,6 +65,7 @@ export const FACES: Record<Expression, Face> = {
   sideEye: {lid: [0.48, 0.48], lidTilt: [-4, -4], look: [1, 0.1], pupil: 13, brow: [4, 6, -2, 2], mouth: 'smirk'},
   guilty: {lid: [0.12, 0.12], lidTilt: [0, 0], look: [-0.9, 0.45], pupil: 13, brow: [-6, -14, -6, -14], mouth: 'wobble', blush: true, sweat: true},
   shocked: {lid: [0, 0], lidTilt: [0, 0], look: [0, 0], pupil: 8, brow: [-22, -4, -22, -4], mouth: 'o'},
+  stern: {lid: [0.26, 0.26], lidTilt: [9, -9], look: [0, 0], pupil: 13, brow: [10, 13, 10, 13], mouth: 'flat'},
   happy: {lid: [0, 0], lidTilt: [0, 0], look: [0, 0], pupil: 14, brow: [-12, -4, -12, -4], mouth: 'grin', blush: true, happyEyes: true},
   scrollZombie: {lid: [0.38, 0.38], lidTilt: [0, 0], look: [0, 0.7], pupil: 9, brow: [4, 0, 4, 0], mouth: 'slack', bags: true, glow: true},
 };

@@ -18,8 +18,8 @@ export const Chip: React.FC<{text: string; right?: number; top?: number; bg?: st
 );
 
 // big yellow line for the thumbnail hold and the hook
-export const TitleHint: React.FC<{text: string; opacity: number; top?: number}> = ({text, opacity, top = 250}) => (
-  <div style={{position: 'absolute', left: 40, right: 150, top, textAlign: 'center', fontFamily: 'InterBlack', fontSize: 96, lineHeight: 1.05, opacity}}>
+export const TitleHint: React.FC<{text: string; opacity: number; top?: number; size?: number}> = ({text, opacity, top = 250, size = 96}) => (
+  <div style={{position: 'absolute', left: 40, right: 150, top, textAlign: 'center', fontFamily: 'InterBlack', fontSize: size, lineHeight: 1.05, opacity}}>
     <span style={{position: 'absolute', left: 0, right: 0, color: INK, WebkitTextStroke: `20px ${INK}`, filter: 'drop-shadow(0 6px 6px rgba(0,0,0,0.35))'}}>{text}</span>
     <span style={{position: 'relative', color: '#ffd166'}}>{text}</span>
   </div>

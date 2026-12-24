@@ -17,6 +17,7 @@ import {P03RiceLeftOut, P03_DURATION} from './parable/P03RiceLeftOut';
 import {P04WhiteRoof, P04_DURATION} from './parable/P04WhiteRoof';
 import {P05ReusedOil, P05_DURATION} from './parable/P05ReusedOil';
 import {P06DryerLint, P06_DURATION} from './parable/P06DryerLint';
+import {P08GiftCards, P08_DURATION} from './parable/P08GiftCards';
 import {KitchenTest3D, KT3D_DURATION} from './three/KitchenTest3D';
 import {StreetCheck} from './three/StreetCheck';
 import {useChannelFonts} from './kit/Overlays';
@@ -41,6 +42,7 @@ const KT3D = () => <WithFonts C={KitchenTest3D} />;
 const P04 = () => <WithFonts C={P04WhiteRoof} />;
 const P05 = () => <WithFonts C={P05ReusedOil} />;
 const P06 = () => <WithFonts C={P06DryerLint} />;
+const P08 = () => <WithFonts C={P08GiftCards} />;
 const P05HookB: React.FC = () => <P05ReusedOil hook="B" />;
 const P05B = () => <WithFonts C={P05HookB} />;
 const P03 = () => <WithFonts C={P03RiceLeftOut} />;
@@ -53,6 +55,7 @@ export const Root: React.FC = () => (
     <Composition id="P04-WhiteRoof" component={P04} durationInFrames={P04_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="P05-ReusedOil" component={P05} durationInFrames={P05_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="P06-DryerLint" component={P06} durationInFrames={P06_DURATION} fps={30} width={1080} height={1920} />
+    <Composition id="P08-GiftCards" component={P08} durationInFrames={P08_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="P05-ReusedOil-HookB" component={P05B} durationInFrames={P05_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="T3D-Street" component={StreetCheck} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{}} />
     <Composition id="T3D-KitchenTest" component={KT3D} durationInFrames={KT3D_DURATION} fps={30} width={1080} height={1920} />
